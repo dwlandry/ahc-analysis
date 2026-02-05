@@ -37,15 +37,17 @@ Plans:
 
 ---
 
-## Phase 6: Directory-Based Resolution
+## Phase 6: Directory-Based Resolution ✓
 
 **Goal:** Resolve Gem definitions and StandardValue styles from loose .ahc files in Jefferson export
+
+**Status:** Complete (2026-02-05)
 
 **Plans:** 2 plans
 
 Plans:
-- [ ] 06-01-PLAN.md — DirectoryResolver for Gems and Styles (index building, resolution classes)
-- [ ] 06-02-PLAN.md — Display BackgroundColor and HTML integration
+- [x] 06-01-PLAN.md — DirectoryResolver for Gems and Styles (index building, resolution classes)
+- [x] 06-02-PLAN.md — Display BackgroundColor and HTML integration
 
 **Requirements:**
 - RESV-01: Directory-based resolver for Gem definitions

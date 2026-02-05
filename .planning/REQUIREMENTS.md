@@ -16,15 +16,15 @@ Requirements for Manifold_1000 to render correctly.
 
 ### Resolution
 
-- [ ] **RESV-01**: Directory-based resolver scans loose .ahc files for Gem definitions
-- [ ] **RESV-02**: Directory-based resolver scans loose .sv.ahc files for StandardValue styles
-- [ ] **RESV-03**: GL.Library.* color references resolve to actual ARGB values
-- [ ] **RESV-04**: Gem definitions (Library.*) resolve from .gc.ahc files
+- [x] **RESV-01**: Directory-based resolver scans loose .ahc files for Gem definitions
+- [x] **RESV-02**: Directory-based resolver scans loose .sv.ahc files for StandardValue styles
+- [x] **RESV-03**: GL.Library.* color references resolve to actual ARGB values
+- [x] **RESV-04**: Gem definitions (Library.*) resolve from .gc.ahc files
 
 ### Theming
 
-- [ ] **THEM-01**: Display's BackgroundColor used instead of forced dark theme
-- [ ] **THEM-02**: Default colors from StandardValue files match DeltaV conventions
+- [x] **THEM-01**: Display's BackgroundColor used instead of forced dark theme
+- [x] **THEM-02**: Default colors from StandardValue files match DeltaV conventions
 
 ### Verification
 
@@ -62,12 +62,12 @@ Deferred to future release.
 | ELEM-02 | Phase 5 | Complete |
 | ELEM-03 | Phase 5 | Complete |
 | ELEM-04 | Phase 5 | Complete |
-| RESV-01 | Phase 6 | Pending |
-| RESV-02 | Phase 6 | Pending |
-| RESV-03 | Phase 6 | Pending |
-| RESV-04 | Phase 6 | Pending |
-| THEM-01 | Phase 6 | Pending |
-| THEM-02 | Phase 6 | Pending |
+| RESV-01 | Phase 6 | Complete |
+| RESV-02 | Phase 6 | Complete |
+| RESV-03 | Phase 6 | Complete |
+| RESV-04 | Phase 6 | Complete |
+| THEM-01 | Phase 6 | Complete |
+| THEM-02 | Phase 6 | Complete |
 | VERF-01 | Phase 7 | Pending |
 | VERF-02 | Phase 7 | Pending |
 | VERF-03 | Phase 7 | Pending |
@@ -80,4 +80,4 @@ Deferred to future release.
 
 ---
 *Requirements defined: 2026-02-05*
-*Last updated: 2026-02-05 after initial definition*
+*Last updated: 2026-02-05 after Phase 6 completion*
