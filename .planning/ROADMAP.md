@@ -46,10 +46,14 @@ Plans:
   3. Text elements display with appropriate fonts, colors, and positioning
   4. Nested Group containers render children in correct z-order
   5. Data-bound elements show placeholder values (structure preserved for future OPC integration)
-**Plans**: TBD
+**Plans**: 5 plans in 4 waves
 
 Plans:
-- [ ] 02-01: TBD during planning
+- [ ] 02-01-PLAN.md — Renderer infrastructure (context, registry, styles, dependencies)
+- [ ] 02-02-PLAN.md — Shape renderers (Rectangle, RoundedRectangle, Line, Triangle, Freeform)
+- [ ] 02-03-PLAN.md — Text and DataLink renderers with placeholders
+- [ ] 02-04-PLAN.md — Container rendering (Group, Unknown) and HTML output
+- [ ] 02-05-PLAN.md — Integration tests and visual verification
 
 ### Phase 3: Component Resolution
 **Goal**: Resolve Gem component references from SQLite database with graceful degradation
@@ -89,7 +93,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete | 2026-02-05 |
-| 2. Basic Rendering | 0/? | Not started | - |
+| 2. Basic Rendering | 0/5 | Planned | - |
 | 3. Component Resolution | 0/? | Not started | - |
 | 4. Integration | 0/? | Not started | - |
 
