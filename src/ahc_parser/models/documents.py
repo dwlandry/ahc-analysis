@@ -39,6 +39,7 @@ class Display(BaseElement):
     description: Optional[str] = None
     metadata: DocumentMetadata = field(default_factory=DocumentMetadata)
     contained_elements: List[BaseElement] = field(default_factory=list)
+    background_color: Optional[str] = None  # GL.Library.* reference or direct color
 
 
 @dataclass

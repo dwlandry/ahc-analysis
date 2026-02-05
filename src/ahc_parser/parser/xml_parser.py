@@ -205,6 +205,19 @@ def _parse_display(
     warnings: List[ParseWarning]
 ) -> Display:
     """Parse Display document."""
+    # Parse background color reference
+    background_color = None
+    bg_elem = root.find("BackgroundColor")
+    if bg_elem is not None:
+        ref_elem = bg_elem.find("Reference")
+        if ref_elem is not None and ref_elem.text:
+            background_color = ref_elem.text.strip()
+        else:
+            # Could be direct Value - check for color
+            value_elem = bg_elem.find("Value")
+            if value_elem is not None and value_elem.text:
+                background_color = value_elem.text.strip()
+
     return Display(
         name=root.get("Name", "Unnamed_Display"),
         x=0,
@@ -216,7 +229,8 @@ def _parse_display(
         title=_get_title(root),
         description=_get_description(root),
         metadata=metadata,
-        contained_elements=_parse_contained_elements(root, warnings)
+        contained_elements=_parse_contained_elements(root, warnings),
+        background_color=background_color,
     )
 
 
