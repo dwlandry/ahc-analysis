@@ -13,11 +13,12 @@ from .elements import (
     Image,
     Connector,
     Ellipse,
+    Button,
     ColorProperty,
     ThicknessProperty,
     FontProperty,
 )
-from .containers import Group, Gem, UnknownElement, AnyElement
+from .containers import Group, Gem, UnknownElement, EmbeddedGem, AnyElement
 from .documents import (
     DocumentMetadata,
     Display,
@@ -43,6 +44,7 @@ __all__ = [
     "Image",
     "Connector",
     "Ellipse",
+    "Button",
     "ColorProperty",
     "ThicknessProperty",
     "FontProperty",
@@ -50,6 +52,7 @@ __all__ = [
     "Group",
     "Gem",
     "UnknownElement",
+    "EmbeddedGem",
     "AnyElement",
     # Documents
     "DocumentMetadata",

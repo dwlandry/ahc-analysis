@@ -502,5 +502,91 @@ class TestConnectorAndEllipseRenderers:
         assert result.ry == 2.5   # 5/2
 
 
+class TestEmbeddedGemAndButtonRenderers:
+    """Tests for EmbeddedGem and Button element renderers."""
+
+    def test_render_embedded_gem(self):
+        """EmbeddedGem renders children in a group."""
+        child_rect = Rectangle(
+            name="child", x=0, y=0, width=9525, height=9525,
+        )
+        gem = EmbeddedGem(
+            name="test_gem",
+            x=9525, y=9525,
+            width=95250, height=47625,
+            children=[child_rect],
+        )
+        ctx = RenderContext()
+        result = render_element(gem, ctx)
+
+        assert isinstance(result, svg.G)
+        assert result.id == "test_gem"
+        assert "embedded-gem" in result.class_
+        # Should have rendered the child
+        assert len(result.elements) == 1
+
+    def test_render_embedded_gem_empty(self):
+        """EmbeddedGem with no children renders empty group."""
+        gem = EmbeddedGem(
+            name="empty_gem",
+            x=0, y=0,
+            children=[],
+        )
+        ctx = RenderContext()
+        result = render_element(gem, ctx)
+
+        assert isinstance(result, svg.G)
+        assert result.id == "empty_gem"
+        assert len(result.elements) == 0
+
+    def test_render_button(self):
+        """Button renders as rect with label."""
+        btn = Button(
+            name="test_btn",
+            x=9525, y=9525,
+            width=95250, height=28575,  # ~10x3 px
+            label="OK",
+        )
+        ctx = RenderContext()
+        result = render_element(btn, ctx)
+
+        assert isinstance(result, svg.G)
+        assert result.id == "test_btn"
+        assert "button" in result.class_
+        # Should have rect and text elements
+        assert len(result.elements) == 2
+
+    def test_render_button_no_label(self):
+        """Button without label renders just rectangle."""
+        btn = Button(
+            name="no_label_btn",
+            x=0, y=0,
+            width=95250, height=28575,
+            label=None,
+        )
+        ctx = RenderContext()
+        result = render_element(btn, ctx)
+
+        assert isinstance(result, svg.G)
+        # Only rect, no text
+        assert len(result.elements) == 1
+        assert isinstance(result.elements[0], svg.Rect)
+
+    def test_render_button_with_gl_reference_label(self):
+        """Button with GL.* label reference shows only rect (no text)."""
+        btn = Button(
+            name="ref_label_btn",
+            x=0, y=0,
+            width=95250, height=28575,
+            label="GL.Library.S_ButtonLabel",
+        )
+        ctx = RenderContext()
+        result = render_element(btn, ctx)
+
+        assert isinstance(result, svg.G)
+        # Only rect, skipped reference label
+        assert len(result.elements) == 1
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

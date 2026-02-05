@@ -10,7 +10,7 @@ import svg
 
 from .registry import register_renderer, render_element
 from .context import RenderContext
-from ..models.containers import Group, Gem, UnknownElement
+from ..models.containers import Group, Gem, UnknownElement, EmbeddedGem
 from ..models.base import BaseElement
 
 
@@ -97,6 +97,42 @@ def render_group(group: Group, ctx: RenderContext) -> svg.Element:
         result = _wrap_with_nav_link(result, group.nav_target, ctx)
 
     return result
+
+
+@register_renderer("EmbeddedGem")
+def render_embedded_gem(gem: EmbeddedGem, ctx: RenderContext) -> svg.Element:
+    """
+    Render EmbeddedGem by rendering its inline children.
+
+    Similar to Group but for inline component definitions.
+    Children are rendered in document order with accumulated offset.
+
+    Args:
+        gem: EmbeddedGem element to render
+        ctx: Render context with coordinate conversion
+
+    Returns:
+        SVG G element containing rendered children
+    """
+    x = ctx.to_pixels(gem.x)
+    y = ctx.to_pixels(gem.y)
+
+    # Create child context with accumulated offset
+    child_ctx = ctx.child_context(gem.x, gem.y)
+
+    # Render children in document order
+    children = []
+    for child in gem.children:
+        rendered = render_element(child, child_ctx)
+        if rendered is not None:
+            children.append(rendered)
+
+    return svg.G(
+        id=gem.name,
+        class_=["embedded-gem"],
+        transform=[svg.Translate(x, y)],
+        elements=children,
+    )
 
 
 def _render_gem_placeholder(

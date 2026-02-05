@@ -316,17 +316,17 @@ class TestEmbeddedGemAndButton:
         <Display Name="TEST" SchemaVersion="14.3.1.11086">
           <ContainedElements>
             <EmbeddedGem Name="test_gem">
-              <X>9525</X>
-              <Y>19050</Y>
-              <Width>95250</Width>
-              <Height>47625</Height>
-              <GemVersion>1.0</GemVersion>
+              <X><Value>9525</Value></X>
+              <Y><Value>19050</Value></Y>
+              <Width><Value>95250</Value></Width>
+              <Height><Value>47625</Value></Height>
+              <GemVersion><Value>1.0</Value></GemVersion>
               <Children>
                 <Rectangle Name="child_rect">
-                  <X>0</X>
-                  <Y>0</Y>
-                  <Width>9525</Width>
-                  <Height>9525</Height>
+                  <X><Value>0</Value></X>
+                  <Y><Value>0</Value></Y>
+                  <Width><Value>9525</Value></Width>
+                  <Height><Value>9525</Value></Height>
                 </Rectangle>
               </Children>
             </EmbeddedGem>
@@ -346,11 +346,11 @@ class TestEmbeddedGemAndButton:
         <Display Name="TEST" SchemaVersion="14.3.1.11086">
           <ContainedElements>
             <Button Name="ok_button">
-              <X>9525</X>
-              <Y>9525</Y>
-              <Width>95250</Width>
-              <Height>28575</Height>
-              <Label>OK</Label>
+              <X><Value>9525</Value></X>
+              <Y><Value>9525</Value></Y>
+              <Width><Value>95250</Value></Width>
+              <Height><Value>28575</Value></Height>
+              <Label><Value>OK</Value></Label>
             </Button>
           </ContainedElements>
         </Display>
