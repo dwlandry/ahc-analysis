@@ -39,8 +39,10 @@ def parse_ahc_file(file_path: Union[str, Path]) -> ParseResult:
     file_path = Path(file_path)
     warnings: List[ParseWarning] = []
 
+    # Use huge_tree=True to handle large AHC files (some have very large text nodes)
+    parser = etree.XMLParser(huge_tree=True)
     try:
-        tree = etree.parse(str(file_path))
+        tree = etree.parse(str(file_path), parser)
         root = tree.getroot()
     except etree.XMLSyntaxError as e:
         raise ParseError(f"Malformed XML in {file_path}: {e}") from e
@@ -64,8 +66,10 @@ def parse_ahc_string(xml_content: str, source_name: str = "<string>") -> ParseRe
     """
     warnings: List[ParseWarning] = []
 
+    # Use huge_tree=True to handle large AHC content
+    parser = etree.XMLParser(huge_tree=True)
     try:
-        root = etree.fromstring(xml_content.encode('utf-8'))
+        root = etree.fromstring(xml_content.encode('utf-8'), parser)
     except etree.XMLSyntaxError as e:
         raise ParseError(f"Malformed XML in {source_name}: {e}") from e
 
