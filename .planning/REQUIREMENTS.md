@@ -9,39 +9,39 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Parsing
 
-- [ ] **PARS-01**: Parse AHC XML files into structured data model (Display, ContainedElements, properties)
-- [ ] **PARS-02**: Handle all AHC file types: Display (.di), GemClass (.gc), SharedValue (.sv), ControlDisplay (.cd)
-- [ ] **PARS-03**: Extract element properties: position (X, Y), size (Width, Height), colors, styles
-- [ ] **PARS-04**: Parse nested structures (Group with Children, Gem with contained elements)
+- [x] **PARS-01**: Parse AHC XML files into structured data model (Display, ContainedElements, properties)
+- [x] **PARS-02**: Handle all AHC file types: Display (.di), GemClass (.gc), SharedValue (.sv), ControlDisplay (.cd)
+- [x] **PARS-03**: Extract element properties: position (X, Y), size (Width, Height), colors, styles
+- [x] **PARS-04**: Parse nested structures (Group with Children, Gem with contained elements)
 - [ ] **PARS-05**: Query SQLite database for GemClass definitions by Definition path
 - [ ] **PARS-06**: Decompress zstd-3 compressed content from database
 - [ ] **PARS-07**: Detect and handle circular Gem references without stack overflow
 
 ### Rendering
 
-- [ ] **REND-01**: Render Rectangle elements with fill, stroke, position, size
-- [ ] **REND-02**: Render RoundedRectangle elements with corner radius
-- [ ] **REND-03**: Render Line elements with stroke properties
-- [ ] **REND-04**: Render Triangle elements
-- [ ] **REND-05**: Render Freeform elements (SegmentCollection -> SVG path commands)
-- [ ] **REND-06**: Render Text elements with font, color, and positioning
-- [ ] **REND-07**: Render nested Group containers with children in correct z-order
+- [x] **REND-01**: Render Rectangle elements with fill, stroke, position, size
+- [x] **REND-02**: Render RoundedRectangle elements with corner radius
+- [x] **REND-03**: Render Line elements with stroke properties
+- [x] **REND-04**: Render Triangle elements
+- [x] **REND-05**: Render Freeform elements (SegmentCollection -> SVG path commands)
+- [x] **REND-06**: Render Text elements with font, color, and positioning
+- [x] **REND-07**: Render nested Group containers with children in correct z-order
 - [ ] **REND-08**: Render Gem instances by resolving and inlining their definitions
 - [ ] **REND-09**: Display placeholder graphics for unresolved Gem references
 
 ### Coordinate System
 
-- [ ] **CORD-01**: Convert EMU coordinates to pixels (914400 EMUs = 1 inch, 96 DPI assumed)
-- [ ] **CORD-02**: Maintain coordinate precision to prevent visual alignment drift
-- [ ] **CORD-03**: Apply element transformations (rotation, scale if present)
+- [x] **CORD-01**: Convert EMU coordinates to pixels (914400 EMUs = 1 inch, 96 DPI assumed)
+- [x] **CORD-02**: Maintain coordinate precision to prevent visual alignment drift
+- [x] **CORD-03**: Apply element transformations (rotation, scale if present)
 
 ### Styling
 
-- [ ] **STYL-01**: Parse hex color values (#FFFFFFFF ARGB format)
-- [ ] **STYL-02**: Convert ARGB colors to web RGBA format
-- [ ] **STYL-03**: Provide sensible default values for unresolved GL.Library.* style references
+- [x] **STYL-01**: Parse hex color values (#FFFFFFFF ARGB format)
+- [x] **STYL-02**: Convert ARGB colors to web RGBA format
+- [x] **STYL-03**: Provide sensible default values for unresolved GL.Library.* style references
 - [ ] **STYL-04**: Resolve GL.Library.* references from SharedValue files in database
-- [ ] **STYL-05**: Apply consistent industrial theme styling (dark background, professional appearance)
+- [x] **STYL-05**: Apply consistent industrial theme styling (dark background, professional appearance)
 
 ### Navigation
 
@@ -51,8 +51,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Output
 
-- [ ] **OUTP-01**: Generate single self-contained HTML5 file per display (inline SVG and CSS)
-- [ ] **OUTP-02**: Produce valid, well-formed HTML5 that renders consistently across browsers
+- [x] **OUTP-01**: Generate single self-contained HTML5 file per display (inline SVG and CSS)
+- [x] **OUTP-02**: Produce valid, well-formed HTML5 that renders consistently across browsers
 - [ ] **OUTP-03**: Generate manifest of unresolved dependencies (missing Gems, styles, displays)
 - [ ] **OUTP-04**: Support batch processing of multiple AHC files
 - [ ] **OUTP-05**: Provide CLI interface with file/directory input options
@@ -60,9 +60,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Data Binding (Placeholder)
 
-- [ ] **DATA-01**: Parse DataLink elements and data binding expressions
-- [ ] **DATA-02**: Display placeholder values for data-bound elements
-- [ ] **DATA-03**: Preserve data binding structure in output for future OPC integration
+- [x] **DATA-01**: Parse DataLink elements and data binding expressions
+- [x] **DATA-02**: Display placeholder values for data-bound elements
+- [x] **DATA-03**: Preserve data binding structure in output for future OPC integration
 
 ## v2 Requirements
 
