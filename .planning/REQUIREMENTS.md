@@ -13,9 +13,9 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **PARS-02**: Handle all AHC file types: Display (.di), GemClass (.gc), SharedValue (.sv), ControlDisplay (.cd)
 - [x] **PARS-03**: Extract element properties: position (X, Y), size (Width, Height), colors, styles
 - [x] **PARS-04**: Parse nested structures (Group with Children, Gem with contained elements)
-- [ ] **PARS-05**: Query SQLite database for GemClass definitions by Definition path
-- [ ] **PARS-06**: Decompress zstd-3 compressed content from database
-- [ ] **PARS-07**: Detect and handle circular Gem references without stack overflow
+- [x] **PARS-05**: Query SQLite database for GemClass definitions by Definition path
+- [x] **PARS-06**: Decompress zstd-3 compressed content from database
+- [x] **PARS-07**: Detect and handle circular Gem references without stack overflow
 
 ### Rendering
 
@@ -26,8 +26,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **REND-05**: Render Freeform elements (SegmentCollection -> SVG path commands)
 - [x] **REND-06**: Render Text elements with font, color, and positioning
 - [x] **REND-07**: Render nested Group containers with children in correct z-order
-- [ ] **REND-08**: Render Gem instances by resolving and inlining their definitions
-- [ ] **REND-09**: Display placeholder graphics for unresolved Gem references
+- [x] **REND-08**: Render Gem instances by resolving and inlining their definitions
+- [x] **REND-09**: Display placeholder graphics for unresolved Gem references
 
 ### Coordinate System
 
@@ -40,7 +40,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **STYL-01**: Parse hex color values (#FFFFFFFF ARGB format)
 - [x] **STYL-02**: Convert ARGB colors to web RGBA format
 - [x] **STYL-03**: Provide sensible default values for unresolved GL.Library.* style references
-- [ ] **STYL-04**: Resolve GL.Library.* references from SharedValue files in database
+- [x] **STYL-04**: Resolve GL.Library.* references from SharedValue files in database
 - [x] **STYL-05**: Apply consistent industrial theme styling (dark background, professional appearance)
 
 ### Navigation
@@ -53,7 +53,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **OUTP-01**: Generate single self-contained HTML5 file per display (inline SVG and CSS)
 - [x] **OUTP-02**: Produce valid, well-formed HTML5 that renders consistently across browsers
-- [ ] **OUTP-03**: Generate manifest of unresolved dependencies (missing Gems, styles, displays)
+- [x] **OUTP-03**: Generate manifest of unresolved dependencies (missing Gems, styles, displays)
 - [ ] **OUTP-04**: Support batch processing of multiple AHC files
 - [ ] **OUTP-05**: Provide CLI interface with file/directory input options
 - [ ] **OUTP-06**: Display progress indicators during batch processing
@@ -110,38 +110,38 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PARS-02 | Phase 1 | Complete |
 | PARS-03 | Phase 1 | Complete |
 | PARS-04 | Phase 1 | Complete |
-| PARS-05 | Phase 3 | Pending |
-| PARS-06 | Phase 3 | Pending |
-| PARS-07 | Phase 3 | Pending |
-| REND-01 | Phase 2 | Pending |
-| REND-02 | Phase 2 | Pending |
-| REND-03 | Phase 2 | Pending |
-| REND-04 | Phase 2 | Pending |
-| REND-05 | Phase 2 | Pending |
-| REND-06 | Phase 2 | Pending |
-| REND-07 | Phase 2 | Pending |
-| REND-08 | Phase 3 | Pending |
-| REND-09 | Phase 3 | Pending |
+| PARS-05 | Phase 3 | Complete |
+| PARS-06 | Phase 3 | Complete |
+| PARS-07 | Phase 3 | Complete |
+| REND-01 | Phase 2 | Complete |
+| REND-02 | Phase 2 | Complete |
+| REND-03 | Phase 2 | Complete |
+| REND-04 | Phase 2 | Complete |
+| REND-05 | Phase 2 | Complete |
+| REND-06 | Phase 2 | Complete |
+| REND-07 | Phase 2 | Complete |
+| REND-08 | Phase 3 | Complete |
+| REND-09 | Phase 3 | Complete |
 | CORD-01 | Phase 1 | Complete |
 | CORD-02 | Phase 1 | Complete |
-| CORD-03 | Phase 2 | Pending |
+| CORD-03 | Phase 2 | Complete |
 | STYL-01 | Phase 1 | Complete |
 | STYL-02 | Phase 1 | Complete |
 | STYL-03 | Phase 1 | Complete |
-| STYL-04 | Phase 3 | Pending |
+| STYL-04 | Phase 3 | Complete |
 | STYL-05 | Phase 4 | Pending |
 | NAVG-01 | Phase 4 | Pending |
 | NAVG-02 | Phase 4 | Pending |
 | NAVG-03 | Phase 4 | Pending |
-| OUTP-01 | Phase 2 | Pending |
-| OUTP-02 | Phase 2 | Pending |
-| OUTP-03 | Phase 3 | Pending |
+| OUTP-01 | Phase 2 | Complete |
+| OUTP-02 | Phase 2 | Complete |
+| OUTP-03 | Phase 3 | Complete |
 | OUTP-04 | Phase 4 | Pending |
 | OUTP-05 | Phase 4 | Pending |
 | OUTP-06 | Phase 4 | Pending |
-| DATA-01 | Phase 2 | Pending |
-| DATA-02 | Phase 2 | Pending |
-| DATA-03 | Phase 2 | Pending |
+| DATA-01 | Phase 2 | Complete |
+| DATA-02 | Phase 2 | Complete |
+| DATA-03 | Phase 2 | Complete |
 
 **Coverage:**
 - v1 requirements: 36 total
