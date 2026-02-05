@@ -10,30 +10,30 @@ See: .planning/PROJECT.md (updated 2026-02-04)
 ## Current Position
 
 Phase: 2 of 4 (Basic Rendering)
-Plan: 3 of 5 in current phase
+Plan: 4 of 5 in current phase
 Status: In progress
-Last activity: 2026-02-05 - Completed 02-03-PLAN.md
+Last activity: 2026-02-05 - Completed 02-04-PLAN.md
 
-Progress: [#######---] 78% (7/9 plans complete)
+Progress: [########--] 89% (8/9 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
+- Total plans completed: 8
 - Average duration: 3.3 minutes
-- Total execution time: 23.1 minutes
+- Total execution time: 26.1 minutes
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Foundation | 4/4 | 14.4 min | 3.6 min |
-| 2. Basic Rendering | 3/5 | 8.7 min | 2.9 min |
+| 2. Basic Rendering | 4/5 | 11.7 min | 2.9 min |
 | 3. Component Resolution | 0/? | - | - |
 | 4. Integration | 0/? | - | - |
 
 **Recent Trend:**
-- Last 5 plans: 01-03 (3 min), 01-04 (4.4 min), 02-01 (2.7 min), 02-02 (3 min), 02-03 (3 min)
+- Last 5 plans: 01-04 (4.4 min), 02-01 (2.7 min), 02-02 (3 min), 02-03 (3 min), 02-04 (3 min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -65,6 +65,9 @@ Recent decisions affecting current work:
 | Triangle orientation | Upward-pointing from bounding box | Default triangle (top-center, bottom-left, bottom-right) |
 | Line rendering priority | segment_points over x2/y2 | Prefer richer data source when both present |
 | Empty Freeform handling | Return empty Group | Graceful degradation, no error on empty points |
+| Group rendering | translate transform with child context | Proper nested coordinate accumulation |
+| Unknown element display | Dashed red placeholder with tag label | Visual debugging without breaking render |
+| HTML template engine | Jinja2 with CSS custom properties | Clean separation, easy theming |
 
 ### Pending Todos
 
@@ -77,7 +80,7 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-05
-Stopped at: Completed 02-03-PLAN.md
+Stopped at: Completed 02-04-PLAN.md
 Resume file: None
 
 ## Phase 2 Progress
@@ -86,8 +89,8 @@ Phase 2 deliverables in progress:
 - [x] Plan 01: Renderer infrastructure (RenderContext, registry, styles)
 - [x] Plan 02: Primitive renderers (Rectangle, RoundedRectangle, Line, Triangle, Freeform)
 - [x] Plan 03: Text and DataLink rendering
-- [ ] Plan 04: Container and Group rendering
-- [ ] Plan 05: HTML output generation and verification checkpoint
+- [x] Plan 04: Container and Group rendering, HTML output
+- [ ] Plan 05: Visual verification checkpoint
 
 Phase 1 complete deliverables:
 - Data models for all AHC elements (base.py, elements.py, containers.py, documents.py)
