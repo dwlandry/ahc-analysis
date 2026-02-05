@@ -87,6 +87,26 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 """
 
 
+def _calculate_bounding_box(display: Display, ctx: RenderContext) -> tuple[float, float]:
+    """
+    Calculate bounding box from contained elements.
+
+    Returns (width, height) in pixels encompassing all elements.
+    """
+    max_x = 0.0
+    max_y = 0.0
+
+    for elem in display.contained_elements:
+        # Get element bounds
+        elem_right = ctx.to_pixels(elem.x + elem.width)
+        elem_bottom = ctx.to_pixels(elem.y + elem.height)
+        max_x = max(max_x, elem_right)
+        max_y = max(max_y, elem_bottom)
+
+    # Add small padding
+    return max_x + 10, max_y + 10
+
+
 def render_display_to_svg(display: Display, ctx: RenderContext) -> svg.SVG:
     """
     Render Display document to SVG element tree.
@@ -99,8 +119,12 @@ def render_display_to_svg(display: Display, ctx: RenderContext) -> svg.SVG:
         SVG root element containing all rendered children
     """
     # Calculate viewport dimensions in pixels
-    width = ctx.to_pixels(display.width)
-    height = ctx.to_pixels(display.height)
+    # If display has explicit dimensions, use them; otherwise calculate from elements
+    if display.width > 0 and display.height > 0:
+        width = ctx.to_pixels(display.width)
+        height = ctx.to_pixels(display.height)
+    else:
+        width, height = _calculate_bounding_box(display, ctx)
 
     # Render all contained elements in document order (z-order: first = bottom)
     elements = []
