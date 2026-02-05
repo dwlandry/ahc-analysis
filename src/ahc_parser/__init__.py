@@ -19,12 +19,16 @@ __version__ = "0.1.0"
 
 # Public API
 from .models import BaseElement
+from .parser import parse_ahc_file, parse_ahc_string
 from .converters import ColorValue, parse_color, emu_to_pixels, emu_to_pixels_float
 from .errors import ParseWarning, ParseResult, ParseError, WarningSeverity
 
 __all__ = [
     # Models
     "BaseElement",
+    # Parser
+    "parse_ahc_file",
+    "parse_ahc_string",
     # Converters
     "ColorValue",
     "parse_color",
