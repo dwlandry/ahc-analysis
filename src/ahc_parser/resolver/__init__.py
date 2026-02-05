@@ -8,31 +8,45 @@ Components:
 - DatabaseSession: Context manager for database queries and zstd decompression
 - SessionCache: Cache for resolved content during a single render session
 - StyleResolver: Resolve GL.Library.* style references to concrete values
+- ResolutionContext: Track resolution stack for cycle/depth protection
+- GemResolver: Resolve Gem definitions to element lists
+- ResolvedGem: Result of gem resolution with elements and dimensions
 
 Usage:
-    from ahc_parser.resolver import DatabaseSession, SessionCache, StyleResolver
+    from ahc_parser.resolver import (
+        DatabaseSession, SessionCache, StyleResolver,
+        GemResolver, ResolvedGem, ResolutionContext
+    )
 
     cache = SessionCache()
 
     with DatabaseSession("ahc_samples.db") as db:
         # Resolve a style reference
-        resolver = StyleResolver(db, cache)
-        color = resolver.resolve("GL.Library.S_VesselColor")
+        style_resolver = StyleResolver(db, cache)
+        color = style_resolver.resolve("GL.Library.S_VesselColor")
         if color:
             print(color.to_css_rgba())
 
-        # Query raw files
-        data = db.query_file("%REACTOR_VESSEL4.gc.ahc")
-        if data:
-            xml = db.decompress(data)
-            cache.set_gem("Library.REACTOR_VESSEL4", xml)
-
-Subsequent plans will add:
-- GemResolver: Resolve Gem definitions with recursion protection
+        # Resolve a Gem definition
+        gem_resolver = GemResolver(db, cache)
+        ctx = ResolutionContext()
+        result = gem_resolver.resolve("Library.REACTOR_VESSEL4", ctx)
+        if result:
+            for elem in result.elements:
+                print(elem.name)
 """
 
 from .cache import SessionCache
 from .database import DatabaseSession
+from .gem_resolver import GemResolver, ResolvedGem
+from .resolution_context import ResolutionContext
 from .style_resolver import StyleResolver
 
-__all__ = ["DatabaseSession", "SessionCache", "StyleResolver"]
+__all__ = [
+    "DatabaseSession",
+    "SessionCache",
+    "StyleResolver",
+    "ResolutionContext",
+    "GemResolver",
+    "ResolvedGem",
+]
