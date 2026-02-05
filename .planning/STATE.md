@@ -9,12 +9,12 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 
 ## Current Position
 
-Phase: 5 — New Element Types (verified)
-Plan: —
-Status: Phase 5 verified, ready for Phase 6
-Last activity: 2026-02-05 — Phase 5 verified (7/7 must-haves)
+Phase: 6 — Directory-Based Resolution (in progress)
+Plan: 1 of 2 complete
+Status: In progress
+Last activity: 2026-02-05 — Completed 06-01-PLAN.md
 
-Progress: [██████░░░░░░░░░░░░░░] 33% — Phase 5/7 complete (1 of 3 phases)
+Progress: [████████░░░░░░░░░░░░] 40% — Phase 6/7 (plan 1/2)
 
 ## Performance Metrics
 
@@ -24,9 +24,10 @@ Progress: [██████░░░░░░░░░░░░░░] 33% —
 - Total execution time: ~101 minutes
 
 **v1.1 Progress:**
-- Plans completed: 2
+- Plans completed: 3
 - Phase 5 plan 01: 7 min
 - Phase 5 plan 02: 10 min
+- Phase 6 plan 01: 4 min
 
 **By Phase:**
 
@@ -37,6 +38,7 @@ Progress: [██████░░░░░░░░░░░░░░] 33% —
 | 3. Component Resolution | 6/6 | ~32 min | ~5 min |
 | 4. Integration | 5/5 | ~35 min | ~7 min |
 | 5. New Element Types | 2/2 | 17 min | 8.5 min |
+| 6. Directory Resolution | 1/2 | 4 min | 4 min |
 
 ## Accumulated Context
 
@@ -51,6 +53,11 @@ Key decisions logged in PROJECT.md Key Decisions table.
 - Button uses default dimensions (80x24) when GL.* references cause zero width/height
 - Button renders with slight corner rounding (rx=3 ry=3) for UI appearance
 
+**Phase 6 Decisions:**
+- Lazy index building on first access (avoids startup cost for 2400 files)
+- Case-insensitive lookup via lowercase keys (handles Windows/Linux differences)
+- Filename mapping replaces first `.` with `_` per AHC export convention
+
 ### Pending Todos
 
 None.
@@ -62,7 +69,7 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-05
-Stopped at: Completed 05-02-PLAN.md (Phase 5 complete)
+Stopped at: Completed 06-01-PLAN.md
 Resume file: None
 
 ## v1.0 Milestone Summary
@@ -98,7 +105,7 @@ Resume file: None
 - ~~EmbeddedGem: 65 elements (inline components)~~ DONE (05-02)
 - ~~Ellipse: 2 elements~~ DONE (05-01)
 - ~~Button: 2 elements~~ DONE (05-02)
-- Gem resolution from loose .ahc files
+- ~~Gem resolution from loose .ahc files~~ INFRASTRUCTURE DONE (06-01)
 - Display background color (light blue, not dark)
 - GL.Library.* style references
 
@@ -109,7 +116,7 @@ Resume file: None
 
 ## Next Steps
 
-Phase 5 complete. Run `/gsd:plan-phase 6` to plan display settings phase.
+Continue Phase 6 with 06-02-PLAN.md to integrate DirectoryResolver into rendering pipeline.
 
 ---
-*Updated: 2026-02-05 after completing 05-02-PLAN.md*
+*Updated: 2026-02-05 after completing 06-01-PLAN.md*
