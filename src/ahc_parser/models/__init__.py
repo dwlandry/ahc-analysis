@@ -16,6 +16,16 @@ from .elements import (
     FontProperty,
 )
 from .containers import Group, Gem, UnknownElement, AnyElement
+from .documents import (
+    DocumentMetadata,
+    Display,
+    GemClass,
+    StandardValue,
+    ContextualDisplay,
+    LayoutTemplate,
+    DocumentType,
+    get_document_type_from_tag,
+)
 
 __all__ = [
     "BaseElement",
@@ -37,4 +47,13 @@ __all__ = [
     "Gem",
     "UnknownElement",
     "AnyElement",
+    # Documents
+    "DocumentMetadata",
+    "Display",
+    "GemClass",
+    "StandardValue",
+    "ContextualDisplay",
+    "LayoutTemplate",
+    "DocumentType",
+    "get_document_type_from_tag",
 ]
