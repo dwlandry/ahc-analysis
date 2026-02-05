@@ -11,7 +11,7 @@ from lxml import etree
 from ..models.base import BaseElement
 from ..models.elements import (
     Rectangle, RoundedRectangle, Line, Triangle, Freeform,
-    Text, DataLink, Image, FontValue
+    Text, DataLink, Image, FontValue, Connector, Ellipse
 )
 from ..models.containers import Group, Gem, UnknownElement
 from ..errors import ParseWarning, WarningSeverity
@@ -168,6 +168,39 @@ def _parse_freeform(elem: etree._Element, warnings: List[ParseWarning]) -> Freef
         line_thickness=get_int_property(elem, "LineThickness") or get_str_property(elem, "LineThickness") or None,
         segment_points=get_segment_points(elem),
         is_closed=get_bool_property(elem, "FreeformIsClosed", True)
+    )
+
+
+@register_handler("Connector")
+def _parse_connector(elem: etree._Element, warnings: List[ParseWarning]) -> Connector:
+    line_color, line_ref = get_color_property(elem, "LineColor")
+
+    return Connector(
+        name=elem.get("Name", "Unnamed_Connector"),
+        x=get_int_property(elem, "X"),
+        y=get_int_property(elem, "Y"),
+        width=get_int_property(elem, "Width"),
+        height=get_int_property(elem, "Height"),
+        line_color=line_color or line_ref,
+        line_thickness=get_int_property(elem, "LineThickness") or get_str_property(elem, "LineThickness") or None,
+        segment_points=get_segment_points(elem),
+    )
+
+
+@register_handler("Ellipse")
+def _parse_ellipse(elem: etree._Element, warnings: List[ParseWarning]) -> Ellipse:
+    fill_color, fill_ref = get_color_property(elem, "FillColor")
+    line_color, line_ref = get_color_property(elem, "LineColor")
+
+    return Ellipse(
+        name=elem.get("Name", "Unnamed_Ellipse"),
+        x=get_int_property(elem, "X"),
+        y=get_int_property(elem, "Y"),
+        width=get_int_property(elem, "Width"),
+        height=get_int_property(elem, "Height"),
+        fill_color=fill_color or fill_ref,
+        line_color=line_color or line_ref,
+        line_thickness=get_int_property(elem, "LineThickness") or get_str_property(elem, "LineThickness") or None,
     )
 
 
