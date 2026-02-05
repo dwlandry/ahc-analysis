@@ -1,0 +1,106 @@
+# Roadmap: AHC-to-HTML5 Converter v1.1
+
+**Milestone:** v1.1 Rendering Accuracy
+**Goal:** Make Manifold_1000.di.ahc render correctly compared to Manifold_1000.png
+**Phases:** 5-7 (continuing from v1.0)
+
+## Phase 5: New Element Types
+
+**Goal:** Implement renderers for Connector, EmbeddedGem, Ellipse, and Button elements
+
+**Requirements:**
+- ELEM-01: Render Connector elements
+- ELEM-02: Render EmbeddedGem elements
+- ELEM-03: Render Ellipse elements
+- ELEM-04: Render Button elements
+
+**Success Criteria:**
+1. Connector elements render as polylines following SegmentCollection points
+2. EmbeddedGem elements render their contained children
+3. Ellipse elements render as SVG ellipses with correct dimensions
+4. Button elements render as rectangles with labels
+5. Element counts in Manifold_1000 drop from 314 unknown to <10
+
+**Approach:**
+- Connector: Parse SegmentCollection/SegmentPoint, render as SVG polyline with stroke
+- EmbeddedGem: Similar to Gem but definition is inline (Children), not external reference
+- Ellipse: SVG ellipse with cx/cy/rx/ry from position and dimensions
+- Button: Rectangle with Text child, handle interaction metadata
+
+---
+
+## Phase 6: Directory-Based Resolution
+
+**Goal:** Resolve Gem definitions and StandardValue styles from loose .ahc files in Jefferson export
+
+**Requirements:**
+- RESV-01: Directory-based resolver for Gem definitions
+- RESV-02: Directory-based resolver for StandardValue styles
+- RESV-03: GL.Library.* color references resolve correctly
+- RESV-04: Gem definitions resolve from .gc.ahc files
+- THEM-01: Display BackgroundColor respected
+- THEM-02: Default colors from StandardValue files
+
+**Success Criteria:**
+1. DirectoryResolver class scans export folder for .gc.ahc and .sv.ahc files
+2. Gem elements resolve to their definitions (236 in Manifold_1000)
+3. GL.Library.S_PipeColor resolves to #FF6B8DAF (steel blue)
+4. GL.Library.S_DispBackColor resolves to #FFE0E2EB (light blue-gray)
+5. Display background is light blue, not dark theme default
+
+**Approach:**
+- Build filename index on first access (Library_*.gc.ahc → Library.*)
+- StandardValue files contain color values in Value/SolidColorBrush/Color
+- Pass DirectoryResolver to RenderContext
+- html.py uses resolved BackgroundColor or default
+
+---
+
+## Phase 7: Verification & Polish
+
+**Goal:** Verify Manifold_1000 renders correctly, fix remaining issues
+
+**Requirements:**
+- VERF-01: Visual match to Manifold_1000.png
+- VERF-02: No unknown element placeholders
+- VERF-03: Pipe colors correct
+- VERF-04: Background color correct
+
+**Success Criteria:**
+1. Side-by-side comparison shows matching layout
+2. Element type distribution: 0 UnknownElement (was 314)
+3. Pipe lines are steel blue (#6B8DAF)
+4. Background is light blue-gray (#E0E2EB)
+5. Well columns visible on left
+6. Manifold grid visible in center
+7. Control panels visible on right
+
+**Approach:**
+- Re-render Manifold_1000.html with new resolvers
+- Screenshot comparison with PNG
+- Fix any remaining rendering gaps
+- Document any intentional differences
+
+---
+
+## Phase Dependencies
+
+```
+Phase 5 (Elements) → Phase 6 (Resolution) → Phase 7 (Verification)
+```
+
+- Phase 6 depends on Phase 5: Need element types before resolving their content
+- Phase 7 depends on Phase 6: Need resolution working to verify output
+
+## Timeline
+
+| Phase | Estimated Plans | Focus |
+|-------|-----------------|-------|
+| 5 | 2-3 | New element renderers |
+| 6 | 2-3 | Directory resolver |
+| 7 | 1-2 | Verification |
+
+**Total:** 5-8 plans for v1.1
+
+---
+*Roadmap created: 2026-02-05*

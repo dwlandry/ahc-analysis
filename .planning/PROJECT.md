@@ -29,7 +29,15 @@ If the rendering is unreliable or looks unprofessional, the tool has no value. E
 
 ### Active
 
-(None — next milestone requirements to be defined via `/gsd:new-milestone`)
+**v1.1 Rendering Accuracy** — Make Manifold_1000 render correctly
+
+- Implement Connector element (pipe routing with segments)
+- Implement EmbeddedGem element (inline component definitions)
+- Implement Ellipse element
+- Implement Button element
+- Directory-based Gem/Style resolver (scan loose .ahc files)
+- Use display's actual BackgroundColor (not forced dark theme)
+- Resolve GL.Library.* style references from StandardValue files
 
 ### Out of Scope
 
@@ -73,7 +81,7 @@ If the rendering is unreliable or looks unprofessional, the tool has no value. E
 |----------|-----------|---------|
 | Python for implementation | SQLite integration, XML parsing, existing data format | Good |
 | SVG for vector graphics | Freeform paths map naturally, scalable, CSS-styleable | Good |
-| Dark industrial theme | Control room aesthetic, matches DeltaV conventions | Good |
+| Dark industrial theme | Control room aesthetic, matches DeltaV conventions | Revisit — v1.1 uses display's own background |
 | Database for Gem resolution | 1035 GemClass files available, enables dependency lookup | Good |
 | Registry pattern for handlers | Clean dispatch, easy to add new element types | Good |
 | EMU storage with output conversion | Preserves precision, avoids FP errors | Good |
@@ -82,5 +90,7 @@ If the rendering is unreliable or looks unprofessional, the tool has no value. E
 | zstd stream_reader | Handles headerless compressed content in database | Good |
 | Immutable ResolutionContext | Clean stack unwinding without explicit pop() | Good |
 
+| Directory-based resolver | Jefferson export has loose files, simpler than populating DB | — Pending |
+
 ---
-*Last updated: 2026-02-05 after v1.0 milestone*
+*Last updated: 2026-02-05 after starting v1.1 milestone*

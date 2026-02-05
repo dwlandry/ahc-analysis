@@ -1,0 +1,83 @@
+# Requirements: AHC-to-HTML5 Converter
+
+**Defined:** 2026-02-05
+**Core Value:** Reliably convert AHC files to visually impressive HTML5 graphics
+
+## v1.1 Requirements — Rendering Accuracy
+
+Requirements for Manifold_1000 to render correctly.
+
+### Element Types
+
+- [ ] **ELEM-01**: Render Connector elements (pipe routing with SegmentCollection)
+- [ ] **ELEM-02**: Render EmbeddedGem elements (inline component definitions)
+- [ ] **ELEM-03**: Render Ellipse elements
+- [ ] **ELEM-04**: Render Button elements
+
+### Resolution
+
+- [ ] **RESV-01**: Directory-based resolver scans loose .ahc files for Gem definitions
+- [ ] **RESV-02**: Directory-based resolver scans loose .sv.ahc files for StandardValue styles
+- [ ] **RESV-03**: GL.Library.* color references resolve to actual ARGB values
+- [ ] **RESV-04**: Gem definitions (Library.*) resolve from .gc.ahc files
+
+### Theming
+
+- [ ] **THEM-01**: Display's BackgroundColor used instead of forced dark theme
+- [ ] **THEM-02**: Default colors from StandardValue files match DeltaV conventions
+
+### Verification
+
+- [ ] **VERF-01**: Manifold_1000.html visually matches Manifold_1000.png layout
+- [ ] **VERF-02**: No red "Unknown Element" placeholders for Connector/EmbeddedGem/Ellipse/Button
+- [ ] **VERF-03**: Pipe colors match (steel blue #6B8DAF)
+- [ ] **VERF-04**: Background color matches (light blue-gray #E0E2EB)
+
+## v2 Requirements
+
+Deferred to future release.
+
+### Live Data
+- **DATA-01**: OPC data binding for DataLink elements
+- **DATA-02**: Real-time value updates via WebSocket
+
+### Polish
+- **POLH-01**: CSS theming (dark/light mode toggle)
+- **POLH-02**: Image element rendering
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Animations | ISA-101 discourages, adds complexity |
+| Interactive controls | Static visualization focus |
+| Mobile optimization | Desktop/presentation focus |
+| Database population | Using loose files is simpler for this export |
+
+## Traceability
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| ELEM-01 | Phase 5 | Pending |
+| ELEM-02 | Phase 5 | Pending |
+| ELEM-03 | Phase 5 | Pending |
+| ELEM-04 | Phase 5 | Pending |
+| RESV-01 | Phase 6 | Pending |
+| RESV-02 | Phase 6 | Pending |
+| RESV-03 | Phase 6 | Pending |
+| RESV-04 | Phase 6 | Pending |
+| THEM-01 | Phase 6 | Pending |
+| THEM-02 | Phase 6 | Pending |
+| VERF-01 | Phase 7 | Pending |
+| VERF-02 | Phase 7 | Pending |
+| VERF-03 | Phase 7 | Pending |
+| VERF-04 | Phase 7 | Pending |
+
+**Coverage:**
+- v1.1 requirements: 14 total
+- Mapped to phases: 14
+- Unmapped: 0
+
+---
+*Requirements defined: 2026-02-05*
+*Last updated: 2026-02-05 after initial definition*

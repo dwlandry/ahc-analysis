@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-05)
 
 **Core value:** Reliably convert AHC files to visually impressive HTML5 graphics that convey industrial process information without requiring DeltaV software.
-**Current focus:** v1.0 complete — ready to plan next milestone
+**Current focus:** v1.1 — Rendering accuracy (Manifold_1000)
 
 ## Current Position
 
-Phase: Complete (v1.0 shipped)
-Plan: N/A
-Status: Between milestones
-Last activity: 2026-02-05 — v1.0 milestone complete
+Phase: Defining requirements
+Plan: —
+Status: Starting v1.1 milestone
+Last activity: 2026-02-05 — v1.1 milestone started
 
-Progress: [####################] 100% — v1.0 shipped (4 phases, 21 plans)
+Progress: [                    ] 0% — v1.1 started
 
 ## Performance Metrics
 
@@ -76,13 +76,27 @@ Resume file: None
 - .planning/milestones/v1.0-REQUIREMENTS.md
 - .planning/MILESTONES.md
 
+## v1.1 Milestone Summary
+
+**Goal:** Make Manifold_1000.di.ahc render correctly compared to Manifold_1000.png
+
+**Key gaps identified:**
+- Connector: 245 elements (pipe routing)
+- EmbeddedGem: 65 elements (inline components)
+- Ellipse: 2 elements
+- Button: 2 elements
+- Gem resolution from loose .ahc files
+- Display background color (light blue, not dark)
+- GL.Library.* style references
+
+**Reference files:**
+- Input: `samples/Jefferson-FullExport/Manifold_1000.di.ahc`
+- Expected: `samples/Jefferson-FullExport/Manifold_1000.png`
+- Output: `output/jefferson/Manifold_1000.html`
+
 ## Next Steps
 
-Run `/gsd:new-milestone` to:
-1. Define v1.1 or v2.0 goals
-2. Gather requirements
-3. Create new ROADMAP.md and REQUIREMENTS.md
-4. Continue development
+Run `/gsd:plan-phase 5` to plan the first phase of v1.1
 
 ---
-*Updated: 2026-02-05 after v1.0 milestone completion*
+*Updated: 2026-02-05 after starting v1.1 milestone*
