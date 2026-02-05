@@ -23,7 +23,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **REND-02**: Render RoundedRectangle elements with corner radius
 - [ ] **REND-03**: Render Line elements with stroke properties
 - [ ] **REND-04**: Render Triangle elements
-- [ ] **REND-05**: Render Freeform elements (SegmentCollection → SVG path commands)
+- [ ] **REND-05**: Render Freeform elements (SegmentCollection -> SVG path commands)
 - [ ] **REND-06**: Render Text elements with font, color, and positioning
 - [ ] **REND-07**: Render nested Group containers with children in correct z-order
 - [ ] **REND-08**: Render Gem instances by resolving and inlining their definitions
@@ -144,10 +144,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DATA-03 | Phase 2 | Pending |
 
 **Coverage:**
-- v1 requirements: 34 total
-- Mapped to phases: 34
-- Unmapped: 0 ✓
+- v1 requirements: 36 total
+- Mapped to phases: 36
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-04*
-*Last updated: 2026-02-04 after initial definition*
+*Last updated: 2026-02-04 after roadmap creation*
