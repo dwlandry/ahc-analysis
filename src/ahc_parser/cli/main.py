@@ -78,20 +78,26 @@ def ahc2html(
         click.echo("Error: --output directory required for multiple files.", err=True)
         sys.exit(1)
 
-    # For single file without --output, output alongside source
+    # Determine output path handling
     if len(files) == 1 and not output:
+        # Single file without --output: output alongside source
         output_path = files[0].with_suffix('.html')
-    else:
+        output_dir = None
+    elif output:
+        # Output directory specified
         output_dir = Path(output)
         output_dir.mkdir(parents=True, exist_ok=True)
-        output_path = None  # Will be set per-file
+        output_path = None  # Will be computed per-file
+    else:
+        output_dir = None
+        output_path = None
 
     # Process files
     if len(files) > 1:
         # Batch processing with progress bar
         result = process_batch(
             files,
-            Path(output),
+            output_dir,
             database,
             verbose,
             quiet,
@@ -102,6 +108,9 @@ def ahc2html(
         # Single file processing
         succeeded = 0
         failed = 0
+        # Compute output path for single file with --output
+        if output_path is None and output_dir is not None:
+            output_path = output_dir / f"{files[0].stem}.html"
         try:
             _convert_single_file(files[0], output_path, database, verbose, quiet)
             succeeded = 1
