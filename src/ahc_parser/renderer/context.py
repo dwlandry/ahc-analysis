@@ -9,6 +9,7 @@ from ..converters.colors import ColorValue
 if TYPE_CHECKING:
     from ..resolver import StyleResolver
     from ..resolver.resolution_context import ResolutionContext
+    from ..resolver.directory_resolver import DirectoryResolver
     # GemResolver may not exist yet (parallel plan 03-03)
     try:
         from ..resolver.gem_resolver import GemResolver
@@ -50,6 +51,9 @@ class RenderContext:
     gem_resolver: Optional["GemResolver"] = None
     style_resolver: Optional["StyleResolver"] = None
     resolution_context: Optional["ResolutionContext"] = None
+
+    # Optional directory resolver for filesystem-based resolution
+    directory_resolver: Optional["DirectoryResolver"] = None
 
     def to_pixels(self, emu: int) -> float:
         """
@@ -108,6 +112,7 @@ class RenderContext:
             gem_resolver=self.gem_resolver,
             style_resolver=self.style_resolver,
             resolution_context=self.resolution_context,
+            directory_resolver=self.directory_resolver,
         )
 
     def resolve_color(

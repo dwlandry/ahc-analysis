@@ -29,7 +29,11 @@ from ..resolver import (
     GemResolver,
     ResolutionContext,
     DependencyManifest,
+    DirectoryResolver,
+    DirectoryGemResolver,
+    DirectoryStyleResolver,
 )
+from ..converters.colors import ColorValue
 
 
 # HTML5 template with industrial HMI styling
@@ -382,3 +386,90 @@ def _populate_manifest_from_cache(
         elif "Depth limit exceeded at" in warning:
             gem = warning.split("Depth limit exceeded at")[-1].strip()
             manifest.add_unresolved_gem(gem, "depth limit exceeded")
+
+
+def render_display_with_directory(
+    display: Display,
+    output_path: Union[str, Path],
+    directory: Union[str, Path],
+) -> DependencyManifest:
+    """
+    Render Display to HTML with directory-based component resolution.
+
+    Uses loose .ahc files from the specified directory to resolve
+    Gem definitions and StandardValue styles.
+
+    Args:
+        display: Display document to render
+        output_path: Path to write HTML file
+        directory: Directory containing .gc.ahc and .sv.ahc files
+
+    Returns:
+        DependencyManifest with resolution outcomes
+    """
+    output_path = Path(output_path)
+    directory = Path(directory)
+    display_name = display.title or display.name or "Display"
+
+    # Create manifest for tracking
+    manifest = DependencyManifest(display=display_name)
+
+    # Create directory resolver infrastructure
+    cache = SessionCache()
+    dir_resolver = DirectoryResolver(directory)
+    style_resolver = DirectoryStyleResolver(dir_resolver, cache)
+    gem_resolver = DirectoryGemResolver(dir_resolver, cache)
+    res_ctx = ResolutionContext()
+
+    ctx = RenderContext(
+        gem_resolver=gem_resolver,
+        style_resolver=style_resolver,
+        resolution_context=res_ctx,
+        directory_resolver=dir_resolver,
+    )
+
+    # Render display to SVG
+    svg_element = render_display_to_svg(display, ctx)
+    svg_content = str(svg_element)
+
+    # Resolve background color
+    bg_color = DEFAULT_BG_COLOR
+    if display.background_color:
+        resolved_bg = style_resolver.resolve(display.background_color)
+        if resolved_bg is not None:
+            if isinstance(resolved_bg, ColorValue):
+                bg_color = resolved_bg.to_css_rgba()
+            elif isinstance(resolved_bg, str):
+                bg_color = resolved_bg
+
+    # Copy warnings
+    for warning in ctx.warnings:
+        manifest.add_warning(warning)
+    for warning in res_ctx.warnings:
+        manifest.add_warning(warning)
+
+    # Populate manifest from cache
+    _populate_manifest_from_cache(manifest, cache, ctx.warnings)
+
+    # Generate HTML using Jinja2 template
+    template = Template(HTML_TEMPLATE)
+    html = template.render(
+        title=display_name,
+        svg_content=svg_content,
+        bg_color=bg_color,
+        accent_color=DEFAULT_ACCENT_COLOR,
+        text_color=DEFAULT_TEXT_COLOR,
+        data_color=DEFAULT_DATA_COLOR,
+        font_family=DEFAULT_FONT_FAMILY,
+        mono_font=DEFAULT_MONO_FONT,
+    )
+
+    # Write HTML output
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(html, encoding="utf-8")
+
+    # Write manifest JSON alongside HTML
+    manifest_path = output_path.parent / f"{output_path.stem}_manifest.json"
+    manifest.write(manifest_path)
+
+    return manifest
