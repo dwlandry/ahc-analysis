@@ -11,9 +11,9 @@ from lxml import etree
 from ..models.base import BaseElement
 from ..models.elements import (
     Rectangle, RoundedRectangle, Line, Triangle, Freeform,
-    Text, DataLink, Image, FontValue, Connector, Ellipse
+    Text, DataLink, Image, FontValue, Connector, Ellipse, Button
 )
-from ..models.containers import Group, Gem, UnknownElement
+from ..models.containers import Group, Gem, UnknownElement, EmbeddedGem
 from ..errors import ParseWarning, WarningSeverity
 
 from .property_parser import (
@@ -315,3 +315,54 @@ def _parse_gem(elem: etree._Element, warnings: List[ParseWarning]) -> Gem:
     )
     gem.nav_target = extract_nav_target(elem)
     return gem
+
+
+@register_handler("EmbeddedGem")
+def _parse_embedded_gem(elem: etree._Element, warnings: List[ParseWarning]) -> EmbeddedGem:
+    """Parse EmbeddedGem with inline children (similar to Group)."""
+    children = []
+    children_elem = elem.find("Children")
+    if children_elem is not None:
+        for child in children_elem:
+            parsed = parse_element(child, warnings)
+            children.append(parsed)
+
+    return EmbeddedGem(
+        name=elem.get("Name", "Unnamed_EmbeddedGem"),
+        x=get_int_property(elem, "X"),
+        y=get_int_property(elem, "Y"),
+        width=get_int_property(elem, "Width"),
+        height=get_int_property(elem, "Height"),
+        children=children,
+        gem_version=get_str_property(elem, "GemVersion"),
+    )
+
+
+@register_handler("Button")
+def _parse_button(elem: etree._Element, warnings: List[ParseWarning]) -> Button:
+    """Parse Button element with label and styling."""
+    fill_color, fill_ref = get_color_property(elem, "FillColor")
+    line_color, line_ref = get_color_property(elem, "LineColor")
+    fg_color, fg_ref = get_color_property(elem, "Foreground")
+
+    # Width/Height might be 0 if they're GL.* references
+    # Renderer will use defaults in that case
+    width = get_int_property(elem, "Width")
+    height = get_int_property(elem, "Height")
+
+    # Label may also be a reference
+    label = get_property_value(elem, "Label")
+
+    return Button(
+        name=elem.get("Name", "Unnamed_Button"),
+        x=get_int_property(elem, "X"),
+        y=get_int_property(elem, "Y"),
+        width=width,
+        height=height,
+        fill_color=fill_color or fill_ref,
+        line_color=line_color or line_ref,
+        line_thickness=get_int_property(elem, "LineThickness") or get_str_property(elem, "LineThickness") or None,
+        foreground=fg_color or fg_ref,
+        label=label if isinstance(label, str) else None,
+        font=get_str_property(elem, "Font") or None,
+    )
