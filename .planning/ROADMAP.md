@@ -65,10 +65,15 @@ Plans:
   3. Circular or deeply nested Gem references render as placeholders without crashing
   4. GL.Library.* style references resolve to concrete values from SharedValue files
   5. User receives a manifest listing all unresolved dependencies (missing Gems, styles)
-**Plans**: TBD
+**Plans**: 6 plans in 4 waves
 
 Plans:
-- [ ] 03-01: TBD during planning
+- [ ] 03-01-PLAN.md — Database infrastructure (connection, query, decompress, cache)
+- [ ] 03-02-PLAN.md — Style resolution (GL.Library.* from SharedValue files)
+- [ ] 03-03-PLAN.md — Gem resolution (GemClass lookup with cycle/depth protection)
+- [ ] 03-04-PLAN.md — Renderer integration (RenderContext + Gem renderer)
+- [ ] 03-05-PLAN.md — Manifest generation and HTML pipeline integration
+- [ ] 03-06-PLAN.md — Tests and visual verification checkpoint
 
 ### Phase 4: Integration
 **Goal**: Production-ready CLI with batch processing, navigation, and professional polish
@@ -94,7 +99,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete | 2026-02-05 |
 | 2. Basic Rendering | 5/5 | Complete | 2026-02-05 |
-| 3. Component Resolution | 0/? | Not started | - |
+| 3. Component Resolution | 0/6 | Planned | - |
 | 4. Integration | 0/? | Not started | - |
 
 ---
