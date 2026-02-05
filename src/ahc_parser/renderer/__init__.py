@@ -2,6 +2,9 @@
 
 from .context import RenderContext
 from .registry import render_element, register_renderer, get_registered_renderers
+
+# Import renderer modules to register handlers
+from . import text  # noqa: F401 - registers Text, DataLink renderers
 from .styles import (
     DEFAULT_BG_COLOR,
     DEFAULT_ACCENT_COLOR,
