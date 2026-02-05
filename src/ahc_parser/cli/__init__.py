@@ -7,7 +7,7 @@ Contains navigation link extraction and command-line interface utilities.
 # The parser imports cli.navigation, and main.py imports the parser.
 # Use lazy import or direct import of ahc2html where needed.
 
-__all__ = ["ahc2html"]
+__all__ = ["ahc2html", "process_batch", "BatchResult"]
 
 
 def __getattr__(name):
@@ -15,4 +15,10 @@ def __getattr__(name):
     if name == "ahc2html":
         from .main import ahc2html
         return ahc2html
+    if name == "process_batch":
+        from .batch import process_batch
+        return process_batch
+    if name == "BatchResult":
+        from .batch import BatchResult
+        return BatchResult
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

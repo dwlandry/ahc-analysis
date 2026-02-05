@@ -12,6 +12,7 @@ import click
 
 from ..parser import parse_ahc_file
 from ..renderer.html import render_display_to_html, render_display_with_resolution
+from .batch import process_batch
 
 
 @click.command()
@@ -86,28 +87,30 @@ def ahc2html(
         output_path = None  # Will be set per-file
 
     # Process files
-    succeeded = 0
-    failed = 0
-
-    for file_path in files:
+    if len(files) > 1:
+        # Batch processing with progress bar
+        result = process_batch(
+            files,
+            Path(output),
+            database,
+            verbose,
+            quiet,
+        )
+        succeeded = len(result.succeeded)
+        failed = len(result.failed)
+    else:
+        # Single file processing
+        succeeded = 0
+        failed = 0
         try:
-            if output_path is None:
-                # Multiple files: output to directory
-                file_output = Path(output) / f"{file_path.stem}.html"
-            else:
-                # Single file: output_path already set
-                file_output = output_path
-
-            _convert_single_file(file_path, file_output, database, verbose, quiet)
-            succeeded += 1
-
+            _convert_single_file(files[0], output_path, database, verbose, quiet)
+            succeeded = 1
             if verbose:
-                click.secho(f"  OK: {file_path.name}", fg='green')
-
+                click.secho(f"  OK: {files[0].name}", fg='green')
         except Exception as e:
-            failed += 1
+            failed = 1
             if not quiet:
-                click.secho(f"  FAIL: {file_path.name}: {e}", fg='red', err=True)
+                click.secho(f"  FAIL: {files[0].name}: {e}", fg='red', err=True)
 
     # Summary
     if not quiet:
