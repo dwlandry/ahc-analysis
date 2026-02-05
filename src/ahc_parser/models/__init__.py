@@ -15,9 +15,11 @@ from .elements import (
     ThicknessProperty,
     FontProperty,
 )
+from .containers import Group, Gem, UnknownElement, AnyElement
 
 __all__ = [
     "BaseElement",
+    # Elements
     "FontValue",
     "Rectangle",
     "RoundedRectangle",
@@ -30,4 +32,9 @@ __all__ = [
     "ColorProperty",
     "ThicknessProperty",
     "FontProperty",
+    # Containers
+    "Group",
+    "Gem",
+    "UnknownElement",
+    "AnyElement",
 ]
