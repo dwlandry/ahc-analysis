@@ -9,10 +9,10 @@ Requirements for Manifold_1000 to render correctly.
 
 ### Element Types
 
-- [ ] **ELEM-01**: Render Connector elements (pipe routing with SegmentCollection)
-- [ ] **ELEM-02**: Render EmbeddedGem elements (inline component definitions)
-- [ ] **ELEM-03**: Render Ellipse elements
-- [ ] **ELEM-04**: Render Button elements
+- [x] **ELEM-01**: Render Connector elements (pipe routing with SegmentCollection)
+- [x] **ELEM-02**: Render EmbeddedGem elements (inline component definitions)
+- [x] **ELEM-03**: Render Ellipse elements
+- [x] **ELEM-04**: Render Button elements
 
 ### Resolution
 
@@ -58,10 +58,10 @@ Deferred to future release.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| ELEM-01 | Phase 5 | Pending |
-| ELEM-02 | Phase 5 | Pending |
-| ELEM-03 | Phase 5 | Pending |
-| ELEM-04 | Phase 5 | Pending |
+| ELEM-01 | Phase 5 | Complete |
+| ELEM-02 | Phase 5 | Complete |
+| ELEM-03 | Phase 5 | Complete |
+| ELEM-04 | Phase 5 | Complete |
 | RESV-01 | Phase 6 | Pending |
 | RESV-02 | Phase 6 | Pending |
 | RESV-03 | Phase 6 | Pending |

@@ -4,15 +4,17 @@
 **Goal:** Make Manifold_1000.di.ahc render correctly compared to Manifold_1000.png
 **Phases:** 5-7 (continuing from v1.0)
 
-## Phase 5: New Element Types
+## Phase 5: New Element Types ✓
 
 **Goal:** Implement renderers for Connector, EmbeddedGem, Ellipse, and Button elements
+
+**Status:** Complete (2026-02-05)
 
 **Plans:** 2 plans
 
 Plans:
-- [ ] 05-01-PLAN.md — Connector and Ellipse (model, parser, renderer)
-- [ ] 05-02-PLAN.md — EmbeddedGem and Button (model, parser, renderer)
+- [x] 05-01-PLAN.md — Connector and Ellipse (model, parser, renderer)
+- [x] 05-02-PLAN.md — EmbeddedGem and Button (model, parser, renderer)
 
 **Requirements:**
 - ELEM-01: Render Connector elements
