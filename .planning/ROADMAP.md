@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation** - Parser, coordinate system, and color conversion infrastructure
 - [x] **Phase 2: Basic Rendering** - Shape and text rendering to SVG/HTML5 output
 - [x] **Phase 3: Component Resolution** - Gem resolution from database with cycle detection
-- [ ] **Phase 4: Integration** - Batch processing, navigation links, and CLI polish
+- [x] **Phase 4: Integration** - Batch processing, navigation links, and CLI polish
 
 ## Phase Details
 
@@ -88,11 +88,11 @@ Plans:
 **Plans**: 5 plans in 3 waves
 
 Plans:
-- [ ] 04-01-PLAN.md — Navigation parsing (OpenDisplayByName, nav_target extraction)
-- [ ] 04-02-PLAN.md — Navigation rendering (anchor links, disabled styling)
-- [ ] 04-03-PLAN.md — CLI infrastructure (Click, entry point, options)
-- [ ] 04-04-PLAN.md — Batch processing (progress bar, shared session)
-- [ ] 04-05-PLAN.md — Integration tests and visual verification checkpoint
+- [x] 04-01-PLAN.md — Navigation parsing (OpenDisplayByName, nav_target extraction)
+- [x] 04-02-PLAN.md — Navigation rendering (anchor links, disabled styling)
+- [x] 04-03-PLAN.md — CLI infrastructure (Click, entry point, options)
+- [x] 04-04-PLAN.md — Batch processing (progress bar, shared session)
+- [x] 04-05-PLAN.md — Integration tests and visual verification checkpoint
 
 ## Progress
 
@@ -104,7 +104,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. Foundation | 4/4 | Complete | 2026-02-05 |
 | 2. Basic Rendering | 5/5 | Complete | 2026-02-05 |
 | 3. Component Resolution | 6/6 | Complete | 2026-02-05 |
-| 4. Integration | 0/5 | Planned | - |
+| 4. Integration | 5/5 | Complete | 2026-02-05 |
 
 ---
 *Roadmap created: 2026-02-04*

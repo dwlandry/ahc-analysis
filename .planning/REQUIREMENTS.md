@@ -45,18 +45,18 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Navigation
 
-- [ ] **NAVG-01**: Parse OpenDisplayByName interaction definitions
-- [ ] **NAVG-02**: Generate HTML anchor links between related displays
-- [ ] **NAVG-03**: Handle missing target displays gracefully (link to placeholder or skip)
+- [x] **NAVG-01**: Parse OpenDisplayByName interaction definitions
+- [x] **NAVG-02**: Generate HTML anchor links between related displays
+- [x] **NAVG-03**: Handle missing target displays gracefully (link to placeholder or skip)
 
 ### Output
 
 - [x] **OUTP-01**: Generate single self-contained HTML5 file per display (inline SVG and CSS)
 - [x] **OUTP-02**: Produce valid, well-formed HTML5 that renders consistently across browsers
 - [x] **OUTP-03**: Generate manifest of unresolved dependencies (missing Gems, styles, displays)
-- [ ] **OUTP-04**: Support batch processing of multiple AHC files
-- [ ] **OUTP-05**: Provide CLI interface with file/directory input options
-- [ ] **OUTP-06**: Display progress indicators during batch processing
+- [x] **OUTP-04**: Support batch processing of multiple AHC files
+- [x] **OUTP-05**: Provide CLI interface with file/directory input options
+- [x] **OUTP-06**: Display progress indicators during batch processing
 
 ### Data Binding (Placeholder)
 
@@ -129,16 +129,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 | STYL-02 | Phase 1 | Complete |
 | STYL-03 | Phase 1 | Complete |
 | STYL-04 | Phase 3 | Complete |
-| STYL-05 | Phase 4 | Pending |
-| NAVG-01 | Phase 4 | Pending |
-| NAVG-02 | Phase 4 | Pending |
-| NAVG-03 | Phase 4 | Pending |
+| STYL-05 | Phase 4 | Complete |
+| NAVG-01 | Phase 4 | Complete |
+| NAVG-02 | Phase 4 | Complete |
+| NAVG-03 | Phase 4 | Complete |
 | OUTP-01 | Phase 2 | Complete |
 | OUTP-02 | Phase 2 | Complete |
 | OUTP-03 | Phase 3 | Complete |
-| OUTP-04 | Phase 4 | Pending |
-| OUTP-05 | Phase 4 | Pending |
-| OUTP-06 | Phase 4 | Pending |
+| OUTP-04 | Phase 4 | Complete |
+| OUTP-05 | Phase 4 | Complete |
+| OUTP-06 | Phase 4 | Complete |
 | DATA-01 | Phase 2 | Complete |
 | DATA-02 | Phase 2 | Complete |
 | DATA-03 | Phase 2 | Complete |
