@@ -9,12 +9,12 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 
 ## Current Position
 
-Phase: Defining requirements
-Plan: —
-Status: Starting v1.1 milestone
-Last activity: 2026-02-05 — v1.1 milestone started
+Phase: 5 — New Element Types
+Plan: 01 of 2 complete
+Status: In progress
+Last activity: 2026-02-05 — Completed 05-01-PLAN.md (Connector and Ellipse)
 
-Progress: [                    ] 0% — v1.1 started
+Progress: [##                  ] 10% — v1.1 phase 5 started
 
 ## Performance Metrics
 
@@ -22,6 +22,10 @@ Progress: [                    ] 0% — v1.1 started
 - Total plans completed: 21
 - Average duration: ~4.8 minutes
 - Total execution time: ~101 minutes
+
+**v1.1 Progress:**
+- Plans completed: 1
+- Phase 5 plan 01: 7 min
 
 **By Phase:**
 
@@ -31,12 +35,17 @@ Progress: [                    ] 0% — v1.1 started
 | 2. Basic Rendering | 5/5 | 19.7 min | 3.9 min |
 | 3. Component Resolution | 6/6 | ~32 min | ~5 min |
 | 4. Integration | 5/5 | ~35 min | ~7 min |
+| 5. New Element Types | 1/2 | 7 min | 7 min |
 
 ## Accumulated Context
 
 ### Decisions
 
 Key decisions logged in PROJECT.md Key Decisions table.
+
+**Phase 5 Decisions:**
+- Connector uses same polyline pattern as Line with segment_points
+- Ellipse converts AHC corner+dimensions to SVG center+radii format
 
 ### Pending Todos
 
@@ -49,8 +58,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-05
-Stopped at: v1.0 milestone completion
-Resume file: None
+Stopped at: Completed 05-01-PLAN.md
+Resume file: .planning/phases/05-new-element-types/05-02-PLAN.md
 
 ## v1.0 Milestone Summary
 
@@ -81,9 +90,9 @@ Resume file: None
 **Goal:** Make Manifold_1000.di.ahc render correctly compared to Manifold_1000.png
 
 **Key gaps identified:**
-- Connector: 245 elements (pipe routing)
+- ~~Connector: 245 elements (pipe routing)~~ DONE (05-01)
 - EmbeddedGem: 65 elements (inline components)
-- Ellipse: 2 elements
+- ~~Ellipse: 2 elements~~ DONE (05-01)
 - Button: 2 elements
 - Gem resolution from loose .ahc files
 - Display background color (light blue, not dark)
@@ -96,7 +105,7 @@ Resume file: None
 
 ## Next Steps
 
-Run `/gsd:plan-phase 5` to plan the first phase of v1.1
+Run 05-02-PLAN.md to add EmbeddedGem and Button elements
 
 ---
-*Updated: 2026-02-05 after starting v1.1 milestone*
+*Updated: 2026-02-05 after completing 05-01-PLAN.md*
