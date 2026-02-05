@@ -1,0 +1,21 @@
+[project]
+name = "ahc-parser"
+version = "0.1.0"
+description = "Parser and renderer for DeltaV AHC (Adaptive Human Components) files"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "lxml>=5.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
