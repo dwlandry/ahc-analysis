@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-04)
 
 **Core value:** Reliably convert AHC files to visually impressive HTML5 graphics that convey industrial process information without requiring DeltaV software.
-**Current focus:** Phase 4 Integration - Navigation Link Extraction
+**Current focus:** Phase 4 Integration - CLI Infrastructure
 
 ## Current Position
 
 Phase: 4 of 4 (Integration)
-Plan: 1 of ? in current phase
+Plan: 3 of ? in current phase
 Status: In progress
-Last activity: 2026-02-05 - Completed 04-01-PLAN.md (navigation target extraction)
+Last activity: 2026-02-05 - Completed 04-03-PLAN.md (CLI infrastructure)
 
-Progress: [################] 100% Phases 1-3, 1/? Phase 4 (16 plans complete)
+Progress: [################] 100% Phases 1-3, 3/? Phase 4 (18 plans complete)
 
 ## Performance Metrics
 
@@ -30,10 +30,10 @@ Progress: [################] 100% Phases 1-3, 1/? Phase 4 (16 plans complete)
 | 1. Foundation | 4/4 | 14.4 min | 3.6 min |
 | 2. Basic Rendering | 5/5 | 19.7 min | 3.9 min |
 | 3. Component Resolution | 6/6 | ~32 min | ~5 min |
-| 4. Integration | 1/? | 4 min | 4 min |
+| 4. Integration | 3/? | 12 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-03 (4 min), 03-04 (3.5 min), 03-05 (4.7 min), 03-06 (~15 min with checkpoint), 04-01 (4 min)
+- Last 5 plans: 03-04 (3.5 min), 03-05 (4.7 min), 03-06 (~15 min with checkpoint), 04-01 (4 min), 04-03 (4 min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -80,6 +80,8 @@ Recent decisions affecting current work:
 | Manifest structure | nested dict with resolved/unresolved/warnings | Clear separation of successful vs failed resolutions |
 | nav_target field | On BaseElement, extracted only for Group/Gem | Primitives have no Interactions children |
 | Lazy import pattern | cli/__init__.py uses __getattr__ | Avoids circular import with parser |
+| Entry point registration | pyproject.toml [project.scripts] | Standard Python entry point pattern |
+| CLI path validation | Click exists=True on inputs | Built-in file existence validation |
 
 ### Pending Todos
 
@@ -92,7 +94,7 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-05
-Stopped at: Completed 04-01-PLAN.md (navigation target extraction)
+Stopped at: Completed 04-03-PLAN.md (CLI infrastructure)
 Resume file: None
 
 ## Phase 4 Progress
@@ -100,6 +102,8 @@ Resume file: None
 Phase 4: Integration
 - [x] Plan 01: Navigation target extraction (nav_target field, extract_nav_target)
 - [ ] Plan 02: Anchor link generation (pending)
+- [x] Plan 03: CLI infrastructure (ahc2html command with Click)
+- [ ] Plan 04: Directory batch processing (pending)
 - [ ] Additional plans TBD
 
 **Phase 4 Current Outputs:**
@@ -107,6 +111,9 @@ Phase 4: Integration
 - extract_nav_target function in cli/navigation.py
 - Lazy import pattern in cli/__init__.py
 - 8 navigation targets extracted from BLEND03_OVERVIEW.di.ahc
+- ahc2html CLI command with Click framework
+- Entry point registered in pyproject.toml
+- Single/multi-file conversion with --output, --database, --verbose, --quiet options
 
 ## Phase 3 Progress - COMPLETE
 
