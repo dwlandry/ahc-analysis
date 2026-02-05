@@ -85,6 +85,24 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         .unresolved-element text {
             fill: #ff0000;
         }
+        /* Navigation links */
+        .nav-link {
+            cursor: pointer;
+        }
+        .nav-link:hover {
+            opacity: 0.85;
+        }
+        a.nav-link {
+            text-decoration: none;
+        }
+        /* Disabled navigation (missing target) */
+        .nav-disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        .nav-disabled:hover {
+            opacity: 0.6;
+        }
     </style>
 </head>
 <body>
