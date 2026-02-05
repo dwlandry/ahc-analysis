@@ -10,7 +10,7 @@ import svg
 
 from .registry import register_renderer
 from .context import RenderContext
-from ..models.elements import Rectangle, RoundedRectangle
+from ..models.elements import Rectangle, RoundedRectangle, Line
 
 
 def _resolve_stroke_width(
@@ -104,4 +104,62 @@ def render_rounded_rectangle(
         rx=rx,
         ry=ry,
         id=rr.name,
+    )
+
+
+@register_renderer("Line")
+def render_line(line: Line, ctx: RenderContext) -> svg.Element:
+    """
+    Render Line element to SVG.
+
+    Lines can be defined two ways:
+    1. segment_points - list of (x, y) coordinates relative to element position
+    2. x2/y2 - endpoint offset relative to element position
+
+    For segment_points, renders as Polyline with transform.
+    For x2/y2, renders as simple Line element.
+
+    Args:
+        line: Line element to render
+        ctx: Render context with coordinate conversion
+
+    Returns:
+        SVG Line or Polyline element
+    """
+    stroke = ctx.resolve_color(line.line_color, ctx.default_stroke)
+    stroke_width = _resolve_stroke_width(line.line_thickness, ctx)
+
+    # Case 1: segment_points has 2+ points - use Polyline
+    if line.segment_points and len(line.segment_points) >= 2:
+        # Convert segment points to pixels (relative coordinates)
+        points = [
+            (ctx.to_pixels(px), ctx.to_pixels(py))
+            for px, py in line.segment_points
+        ]
+
+        # Element position for transform
+        x, y = ctx.to_position(line.x, line.y)
+
+        return svg.Polyline(
+            points=points,
+            fill="none",
+            stroke=stroke,
+            stroke_width=stroke_width,
+            transform=[svg.Translate(x, y)],
+            id=line.name,
+        )
+
+    # Case 2: Use x2/y2 (relative to x/y)
+    x1, y1 = ctx.to_position(line.x, line.y)
+    x2 = x1 + ctx.to_pixels(line.x2)
+    y2 = y1 + ctx.to_pixels(line.y2)
+
+    return svg.Line(
+        x1=x1,
+        y1=y1,
+        x2=x2,
+        y2=y2,
+        stroke=stroke,
+        stroke_width=stroke_width,
+        id=line.name,
     )
