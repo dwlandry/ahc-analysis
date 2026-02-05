@@ -17,4 +17,22 @@ Usage:
 
 __version__ = "0.1.0"
 
-# Public API will be populated as modules are created
+# Public API
+from .models import BaseElement
+from .converters import ColorValue, parse_color, emu_to_pixels, emu_to_pixels_float
+from .errors import ParseWarning, ParseResult, ParseError, WarningSeverity
+
+__all__ = [
+    # Models
+    "BaseElement",
+    # Converters
+    "ColorValue",
+    "parse_color",
+    "emu_to_pixels",
+    "emu_to_pixels_float",
+    # Errors
+    "ParseWarning",
+    "ParseResult",
+    "ParseError",
+    "WarningSeverity",
+]
