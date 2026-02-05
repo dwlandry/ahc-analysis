@@ -5,8 +5,9 @@ from pathlib import Path
 from src.ahc_parser import parse_ahc_file, parse_ahc_string
 from src.ahc_parser.models import (
     Display, GemClass, StandardValue, ContextualDisplay, LayoutTemplate,
-    Rectangle, Freeform, Group, Gem, Text, DataLink
+    Rectangle, Freeform, Group, Gem, Text, DataLink, Connector, Ellipse, Button
 )
+from src.ahc_parser.models.containers import EmbeddedGem
 from src.ahc_parser.converters import emu_to_pixels, parse_color
 from src.ahc_parser.errors import ParseError
 
@@ -270,6 +271,95 @@ class TestNestedStructures:
         deepest = inner.children[0]
         assert deepest.name == "deepest"
         assert isinstance(deepest, Rectangle)
+
+
+class TestConnectorAndEllipse:
+    """Tests for Connector and Ellipse element parsing."""
+
+    def test_parse_connector_from_manifold(self):
+        """Verify Connector elements parse (not UnknownElement)."""
+        result = parse_ahc_file(SAMPLES_DIR / "Jefferson-FullExport" / "Manifold_1000.di.ahc")
+        connectors = [e for e in result.document.contained_elements
+                      if isinstance(e, Connector)]
+        assert len(connectors) > 0, "Should parse Connector elements"
+
+    def test_connector_has_segment_points(self):
+        """Connector should have segment_points parsed."""
+        result = parse_ahc_file(SAMPLES_DIR / "Jefferson-FullExport" / "Manifold_1000.di.ahc")
+        connectors = [e for e in result.document.contained_elements
+                      if isinstance(e, Connector)]
+        # At least some connectors should have segment points
+        connectors_with_segments = [c for c in connectors if c.segment_points]
+        assert len(connectors_with_segments) > 0, "Some Connectors should have segment points"
+
+
+class TestEmbeddedGemAndButton:
+    """Tests for EmbeddedGem and Button element parsing."""
+
+    def test_parse_embedded_gem(self):
+        """EmbeddedGem parses from display file."""
+        # Manifold_1000 should have EmbeddedGem elements
+        result = parse_ahc_file(SAMPLES_DIR / "Jefferson-FullExport" / "Manifold_1000.di.ahc")
+        assert result.document is not None
+        # Even if no EmbeddedGems found, parsing should work without error
+
+    def test_parse_button(self):
+        """Button parses from control display."""
+        # Dialog files typically have Button elements
+        result = parse_ahc_file(SAMPLES_DIR / "Jefferson-FullExport" / "$Std_ESig_Confirm_Dlg.cd.ahc")
+        assert result.document is not None
+        # Even if no Buttons found, parsing should work without error
+
+    def test_embedded_gem_inline_from_string(self):
+        """EmbeddedGem with inline children parses correctly."""
+        xml = '''<?xml version='1.0' encoding='UTF-8'?>
+        <Display Name="TEST" SchemaVersion="14.3.1.11086">
+          <ContainedElements>
+            <EmbeddedGem Name="test_gem">
+              <X>9525</X>
+              <Y>19050</Y>
+              <Width>95250</Width>
+              <Height>47625</Height>
+              <GemVersion>1.0</GemVersion>
+              <Children>
+                <Rectangle Name="child_rect">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Width>9525</Width>
+                  <Height>9525</Height>
+                </Rectangle>
+              </Children>
+            </EmbeddedGem>
+          </ContainedElements>
+        </Display>
+        '''
+        result = parse_ahc_string(xml)
+        gem = result.document.contained_elements[0]
+        assert isinstance(gem, EmbeddedGem)
+        assert gem.name == "test_gem"
+        assert len(gem.children) == 1
+        assert isinstance(gem.children[0], Rectangle)
+
+    def test_button_from_string(self):
+        """Button parses with label and colors."""
+        xml = '''<?xml version='1.0' encoding='UTF-8'?>
+        <Display Name="TEST" SchemaVersion="14.3.1.11086">
+          <ContainedElements>
+            <Button Name="ok_button">
+              <X>9525</X>
+              <Y>9525</Y>
+              <Width>95250</Width>
+              <Height>28575</Height>
+              <Label>OK</Label>
+            </Button>
+          </ContainedElements>
+        </Display>
+        '''
+        result = parse_ahc_string(xml)
+        btn = result.document.contained_elements[0]
+        assert isinstance(btn, Button)
+        assert btn.name == "ok_button"
+        assert btn.label == "OK"
 
 
 if __name__ == "__main__":

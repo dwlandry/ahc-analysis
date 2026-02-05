@@ -10,7 +10,7 @@ import svg
 
 from .registry import register_renderer
 from .context import RenderContext
-from ..models.elements import Rectangle, RoundedRectangle, Line, Triangle, Freeform
+from ..models.elements import Rectangle, RoundedRectangle, Line, Triangle, Freeform, Connector, Ellipse, Button
 
 
 def _resolve_stroke_width(
@@ -255,4 +255,131 @@ def render_freeform(ff: Freeform, ctx: RenderContext) -> svg.Element:
         stroke_width=stroke_width,
         transform=[svg.Translate(x, y)],
         id=ff.name,
+    )
+
+
+@register_renderer("Connector")
+def render_connector(conn: Connector, ctx: RenderContext) -> svg.Element:
+    """
+    Render Connector as polyline with transform.
+
+    Connectors are pipe routing elements that use segment_points
+    for defining the path. Very similar to Line with segments.
+
+    Args:
+        conn: Connector element to render
+        ctx: Render context with coordinate conversion
+
+    Returns:
+        SVG Polyline element, or empty Group if no segment points
+    """
+    stroke = ctx.resolve_color(conn.line_color, ctx.default_stroke)
+    stroke_width = _resolve_stroke_width(conn.line_thickness, ctx)
+
+    if not conn.segment_points:
+        return svg.G(id=conn.name)  # Empty connector
+
+    points = [
+        (ctx.to_pixels(px), ctx.to_pixels(py))
+        for px, py in conn.segment_points
+    ]
+
+    x, y = ctx.to_position(conn.x, conn.y)
+
+    return svg.Polyline(
+        points=points,
+        fill="none",
+        stroke=stroke,
+        stroke_width=stroke_width,
+        transform=[svg.Translate(x, y)],
+        id=conn.name,
+    )
+
+
+@register_renderer("Ellipse")
+def render_ellipse(ell: Ellipse, ctx: RenderContext) -> svg.Element:
+    """
+    Render Ellipse as SVG ellipse (corner+dimensions -> center+radii).
+
+    AHC stores ellipse as corner position + width/height (like a rect).
+    SVG <ellipse> expects center (cx, cy) and radii (rx, ry).
+
+    Args:
+        ell: Ellipse element to render
+        ctx: Render context with coordinate conversion
+
+    Returns:
+        SVG Ellipse element
+    """
+    x, y = ctx.to_position(ell.x, ell.y)
+    w = ctx.to_pixels(ell.width)
+    h = ctx.to_pixels(ell.height)
+
+    # Convert corner+dimensions to center+radii
+    cx = x + w / 2
+    cy = y + h / 2
+    rx = w / 2
+    ry = h / 2
+
+    fill = ctx.resolve_color(ell.fill_color, "none")
+    stroke = ctx.resolve_color(ell.line_color, "none")
+    stroke_width = _resolve_stroke_width(ell.line_thickness, ctx)
+
+    return svg.Ellipse(
+        cx=cx, cy=cy, rx=rx, ry=ry,
+        fill=fill, stroke=stroke, stroke_width=stroke_width,
+        id=ell.name,
+    )
+
+
+@register_renderer("Button")
+def render_button(btn: Button, ctx: RenderContext) -> svg.Element:
+    """
+    Render Button as rectangle with centered label text.
+
+    Buttons are UI elements with fill, stroke, and optional label.
+    Uses sensible defaults if dimensions are 0 (GL.* reference case).
+
+    Args:
+        btn: Button element to render
+        ctx: Render context with coordinate conversion
+
+    Returns:
+        SVG G element containing rect and optional text
+    """
+    x, y = ctx.to_position(btn.x, btn.y)
+
+    # Use defaults if dimensions are 0 (GL.* reference case)
+    w = ctx.to_pixels(btn.width) if btn.width else 80
+    h = ctx.to_pixels(btn.height) if btn.height else 24
+
+    fill = ctx.resolve_color(btn.fill_color, "#4a5568")  # Gray default
+    stroke = ctx.resolve_color(btn.line_color, "none")
+    stroke_width = _resolve_stroke_width(btn.line_thickness, ctx)
+    text_color = ctx.resolve_color(btn.foreground, "#ffffff")
+
+    elements = [
+        svg.Rect(
+            x=x, y=y, width=w, height=h,
+            fill=fill, stroke=stroke, stroke_width=stroke_width,
+            rx=3, ry=3,  # Slight rounding for button appearance
+        )
+    ]
+
+    # Add label text if present and not a reference
+    if btn.label and not btn.label.startswith("GL."):
+        elements.append(svg.Text(
+            x=x + w / 2,
+            y=y + h / 2,
+            text=btn.label,
+            fill=text_color,
+            font_size=12,
+            text_anchor="middle",
+            dominant_baseline="middle",
+        ))
+
+    return svg.G(
+        id=btn.name,
+        class_=["button"],
+        elements=elements,
     )

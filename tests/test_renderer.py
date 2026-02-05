@@ -13,9 +13,9 @@ from src.ahc_parser.renderer import (
 )
 from src.ahc_parser.models import (
     Rectangle, RoundedRectangle, Line, Triangle, Freeform,
-    Text, DataLink, Group, Display
+    Text, DataLink, Group, Display, Connector, Ellipse, Button
 )
-from src.ahc_parser.models.containers import UnknownElement
+from src.ahc_parser.models.containers import UnknownElement, EmbeddedGem
 from src.ahc_parser.converters import ColorValue
 
 
@@ -445,6 +445,61 @@ class TestEndToEnd:
         content = output_path.read_text()
         assert "<!DOCTYPE html>" in content
         assert "FILE_TEST" in content
+
+
+class TestConnectorAndEllipseRenderers:
+    """Tests for Connector and Ellipse element renderers."""
+
+    def test_render_connector(self):
+        """Connector renders to svg.Polyline."""
+        conn = Connector(
+            name="test_conn",
+            x=9525, y=19050,  # 1px, 2px
+            width=95250, height=47625,
+            segment_points=[(0, 0), (95250, 0), (95250, 47625)],
+        )
+        ctx = RenderContext()
+        result = render_element(conn, ctx)
+
+        assert isinstance(result, svg.Polyline)
+        assert result.id == "test_conn"
+        # Points converted to pixels: (0,0), (10,0), (10,5)
+        assert len(result.points) == 3
+        assert result.points[0] == (0.0, 0.0)
+        assert result.points[1] == (10.0, 0.0)
+        assert result.points[2] == (10.0, 5.0)
+
+    def test_render_connector_empty(self):
+        """Empty Connector returns empty Group."""
+        conn = Connector(
+            name="empty_conn",
+            x=0, y=0,
+            segment_points=[],
+        )
+        ctx = RenderContext()
+        result = render_element(conn, ctx)
+
+        assert isinstance(result, svg.G)
+        assert result.id == "empty_conn"
+
+    def test_render_ellipse(self):
+        """Ellipse renders to svg.Ellipse with center coordinates."""
+        ell = Ellipse(
+            name="test_ell",
+            x=9525, y=19050,  # 1px, 2px
+            width=95250, height=47625,  # 10px, 5px
+            fill_color=ColorValue(r=255, g=0, b=0, a=255),
+        )
+        ctx = RenderContext()
+        result = render_element(ell, ctx)
+
+        assert isinstance(result, svg.Ellipse)
+        assert result.id == "test_ell"
+        # Center = corner + dimensions/2
+        assert result.cx == 6.0   # 1 + 10/2
+        assert result.cy == 4.5   # 2 + 5/2
+        assert result.rx == 5.0   # 10/2
+        assert result.ry == 2.5   # 5/2
 
 
 if __name__ == "__main__":
