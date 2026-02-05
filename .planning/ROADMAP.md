@@ -8,6 +8,12 @@
 
 **Goal:** Implement renderers for Connector, EmbeddedGem, Ellipse, and Button elements
 
+**Plans:** 2 plans
+
+Plans:
+- [ ] 05-01-PLAN.md — Connector and Ellipse (model, parser, renderer)
+- [ ] 05-02-PLAN.md — EmbeddedGem and Button (model, parser, renderer)
+
 **Requirements:**
 - ELEM-01: Render Connector elements
 - ELEM-02: Render EmbeddedGem elements
@@ -96,11 +102,12 @@ Phase 5 (Elements) → Phase 6 (Resolution) → Phase 7 (Verification)
 
 | Phase | Estimated Plans | Focus |
 |-------|-----------------|-------|
-| 5 | 2-3 | New element renderers |
+| 5 | 2 | New element renderers |
 | 6 | 2-3 | Directory resolver |
 | 7 | 1-2 | Verification |
 
-**Total:** 5-8 plans for v1.1
+**Total:** 5-7 plans for v1.1
 
 ---
 *Roadmap created: 2026-02-05*
+*Phase 5 planned: 2026-02-05*
