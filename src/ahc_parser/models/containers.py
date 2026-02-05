@@ -65,5 +65,19 @@ class UnknownElement(BaseElement):
     raw_xml: Optional[str] = None  # Optional: preserve raw XML string
 
 
+@dataclass
+class EmbeddedGem(BaseElement):
+    """
+    EmbeddedGem with inline child elements.
+
+    Unlike Gem (which references external definition), EmbeddedGem
+    contains its children directly in the XML via Children element.
+    Similar to Group but represents a reusable component instance.
+    """
+    element_type: Literal["EmbeddedGem"] = field(default="EmbeddedGem", init=False)
+    children: List['BaseElement'] = field(default_factory=list)
+    gem_version: Optional[str] = None
+
+
 # Type alias for any element (for type hints)
 AnyElement = BaseElement  # Union would be more specific but complex

@@ -146,3 +146,20 @@ class Ellipse(BaseElement):
     fill_color: ColorProperty = None
     line_color: ColorProperty = None
     line_thickness: ThicknessProperty = None
+
+
+@dataclass
+class Button(BaseElement):
+    """
+    Button element with label text.
+
+    Renders as a rectangle with centered text. Width/Height may be
+    GL.* references (stored as 0 with reference string for warning).
+    """
+    element_type: Literal["Button"] = field(default="Button", init=False)
+    fill_color: ColorProperty = None
+    line_color: ColorProperty = None
+    line_thickness: ThicknessProperty = None
+    foreground: ColorProperty = None  # Text color
+    label: Optional[str] = None       # Button text (may be reference)
+    font: FontProperty = None
