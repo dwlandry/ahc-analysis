@@ -29,11 +29,17 @@ class RenderContext:
     - gem_resolver: Resolve Gem definitions to renderable elements
     - style_resolver: Resolve GL.Library.* style references to concrete values
     - resolution_context: Track resolution stack for cycle/depth protection
+
+    Navigation support:
+    - available_displays: Set of display names available for linking
     """
 
     offset_x: float = 0.0  # Accumulated X offset in pixels
     offset_y: float = 0.0  # Accumulated Y offset in pixels
     warnings: List[str] = field(default_factory=list)
+
+    # Navigation: available display targets for link validation
+    available_displays: set[str] = field(default_factory=set)
 
     # Default colors for unresolved references
     default_fill: str = "#333333"
@@ -81,7 +87,7 @@ class RenderContext:
 
         Child context accumulates parent offset plus group position.
         Shares the same warnings list for unified warning collection.
-        Propagates resolver references to children.
+        Propagates resolver references and available_displays to children.
 
         Args:
             group_x: Group X position in EMU
@@ -94,6 +100,7 @@ class RenderContext:
             offset_x=self.offset_x + self.to_pixels(group_x),
             offset_y=self.offset_y + self.to_pixels(group_y),
             warnings=self.warnings,  # Share warnings list
+            available_displays=self.available_displays,  # Share available displays
             default_fill=self.default_fill,
             default_stroke=self.default_stroke,
             default_text_color=self.default_text_color,
@@ -168,3 +175,30 @@ class RenderContext:
             from ..resolver.resolution_context import ResolutionContext
             self.resolution_context = ResolutionContext()
         return self.resolution_context
+
+    def is_nav_target_available(self, target: str) -> bool:
+        """
+        Check if navigation target display is available.
+
+        In single-file mode (available_displays is empty), all targets
+        are assumed valid. In batch mode, only targets in the set are valid.
+
+        Args:
+            target: Display name to check
+
+        Returns:
+            True if target is available for linking
+        """
+        if not self.available_displays:
+            # Single-file mode: assume all targets are valid
+            return True
+        return target in self.available_displays
+
+    def add_missing_nav_target(self, target: str) -> None:
+        """
+        Record a missing navigation target for manifest reporting.
+
+        Args:
+            target: Display name that was not found
+        """
+        self.warnings.append(f"Missing navigation target: {target}")
