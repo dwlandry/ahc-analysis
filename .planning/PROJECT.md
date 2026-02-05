@@ -2,7 +2,7 @@
 
 ## What This Is
 
-An internal tool that converts Emerson DeltaV Live AHC graphics files into professional HTML5 representations. Takes AHC files (XML format) containing industrial process graphics — pipes, valves, tanks, motors, instrumentation — and renders them as modern web graphics suitable for corporate presentations and plant overview dashboards.
+A Python tool that converts Emerson DeltaV Live AHC graphics files into professional HTML5 representations. Takes AHC files (XML format) containing industrial process graphics — pipes, valves, tanks, motors, instrumentation — and renders them as modern web graphics suitable for corporate presentations and plant overview dashboards.
 
 ## Core Value
 
@@ -14,22 +14,22 @@ If the rendering is unreliable or looks unprofessional, the tool has no value. E
 
 ### Validated
 
-(None yet — ship to validate)
+- Parse AHC XML files and extract display structure (dimensions, elements, positioning) — v1.0
+- Render primitive shapes: Rectangle, RoundedRectangle, Line, Triangle, Freeform (paths) — v1.0
+- Render Text elements with appropriate fonts and colors — v1.0
+- Render Gem (component) instances by resolving definitions from database — v1.0
+- Convert EMU coordinates to pixel positions for web display — v1.0
+- Resolve `GL.Library.*` style references with sensible defaults — v1.0
+- Handle nested Group elements with children — v1.0
+- Support inter-display navigation (OpenDisplayByName to HTML links) — v1.0
+- Generate placeholder graphics for unresolved Gems with visual indicator — v1.0
+- Produce manifest of missing/unresolved dependencies — v1.0
+- Output clean, self-contained HTML5 files — v1.0
+- Professional industrial aesthetic suitable for executive presentations — v1.0
 
 ### Active
 
-- [ ] Parse AHC XML files and extract display structure (dimensions, elements, positioning)
-- [ ] Render primitive shapes: Rectangle, RoundedRectangle, Line, Triangle, Freeform (paths)
-- [ ] Render Text elements with appropriate fonts and colors
-- [ ] Render Gem (component) instances by resolving definitions from database
-- [ ] Convert EMU coordinates to pixel positions for web display
-- [ ] Resolve `GL.Library.*` style references with sensible defaults
-- [ ] Handle nested Group elements with children
-- [ ] Support inter-display navigation (OpenDisplayByName → HTML links)
-- [ ] Generate placeholder graphics for unresolved Gems with visual indicator
-- [ ] Produce manifest of missing/unresolved dependencies
-- [ ] Output clean, self-contained HTML5 files
-- [ ] Professional industrial aesthetic suitable for executive presentations
+(None — next milestone requirements to be defined via `/gsd:new-milestone`)
 
 ### Out of Scope
 
@@ -42,15 +42,12 @@ If the rendering is unreliable or looks unprofessional, the tool has no value. E
 
 ## Context
 
-**AHC File Format:**
-- XML-based, well-structured
-- Root elements: `<Display>`, `<GemClass>`, `<LayoutTemplate>`, etc.
-- Units: EMUs (914400 EMUs = 1 inch, roughly 96 pixels at standard DPI)
-- Elements: Rectangle, RoundedRectangle, Line, Triangle, Freeform, Text, DataLink, Image, Gem, Group, Button
-- Positioning: Absolute X/Y coordinates
-- Styling: Hex colors or `GL.Library.*` references
-- Data binding: `DVSYS["path"]`, `DLSYS.CondRead(...)` expressions (placeholder for now)
-- Navigation: `<Interaction Action="PrimaryClick" Definition="OpenDisplayByName">`
+**Current State (v1.0):**
+- 4,484 LOC Python source + 1,613 LOC tests
+- Tech stack: Python, lxml, zstandard, Click, Jinja2
+- 38 Python files across src/ahc_parser and tests
+- 109 tests (108 passing, 1 skipped)
+- 1,143 HTML files successfully generated from Jefferson export
 
 **Available Data:**
 - SQLite database (`ahc_samples.db`) with 4847 compressed files (zstd-3)
@@ -65,7 +62,7 @@ If the rendering is unreliable or looks unprofessional, the tool has no value. E
 
 ## Constraints
 
-- **Tech stack**: Python preferred — natural fit with existing SQLite data and XML parsing
+- **Tech stack**: Python — natural fit with existing SQLite data and XML parsing
 - **Output format**: Static HTML5 + SVG + CSS (no server required for viewing)
 - **Dependency**: zstandard library for database decompression
 - **Quality bar**: Must look polished enough for executive presentations
@@ -74,10 +71,16 @@ If the rendering is unreliable or looks unprofessional, the tool has no value. E
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Python for implementation | SQLite integration, XML parsing, existing data format | — Pending |
-| SVG for vector graphics | Freeform paths map naturally, scalable, CSS-styleable | — Pending |
-| Dark industrial theme | Control room aesthetic, matches DeltaV conventions | — Pending |
-| Database for Gem resolution | 1035 GemClass files available, enables dependency lookup | — Pending |
+| Python for implementation | SQLite integration, XML parsing, existing data format | Good |
+| SVG for vector graphics | Freeform paths map naturally, scalable, CSS-styleable | Good |
+| Dark industrial theme | Control room aesthetic, matches DeltaV conventions | Good |
+| Database for Gem resolution | 1035 GemClass files available, enables dependency lookup | Good |
+| Registry pattern for handlers | Clean dispatch, easy to add new element types | Good |
+| EMU storage with output conversion | Preserves precision, avoids FP errors | Good |
+| Click for CLI | Simple, well-documented, handles validation | Good |
+| Jinja2 for HTML templates | Clean separation of HTML structure from Python | Good |
+| zstd stream_reader | Handles headerless compressed content in database | Good |
+| Immutable ResolutionContext | Clean stack unwinding without explicit pop() | Good |
 
 ---
-*Last updated: 2026-02-04 after initialization*
+*Last updated: 2026-02-05 after v1.0 milestone*
