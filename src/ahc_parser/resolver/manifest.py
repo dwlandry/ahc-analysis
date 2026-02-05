@@ -38,6 +38,7 @@ class DependencyManifest:
     unresolved: Dict[str, List[Dict[str, str]]] = field(
         default_factory=lambda: {"gems": [], "styles": []}
     )
+    missing_displays: List[str] = field(default_factory=list)
     warnings: List[str] = field(default_factory=list)
 
     def add_resolved_gem(self, name: str) -> None:
@@ -88,6 +89,16 @@ class DependencyManifest:
             msg: Warning message text
         """
         self.warnings.append(msg)
+
+    def add_missing_display(self, display_name: str) -> None:
+        """
+        Add a missing navigation target display.
+
+        Args:
+            display_name: Name of the display that could not be found
+        """
+        if display_name not in self.missing_displays:
+            self.missing_displays.append(display_name)
 
     def to_dict(self) -> dict:
         """

@@ -1,7 +1,10 @@
 """Container element renderers for SVG output.
 
 Renderers for container elements: Group, Gem, and UnknownElement.
+Includes navigation link wrapping for OpenDisplayByName interactions.
 """
+
+from typing import Optional
 
 import svg
 
@@ -9,6 +12,45 @@ from .registry import register_renderer, render_element
 from .context import RenderContext
 from ..models.containers import Group, Gem, UnknownElement
 from ..models.base import BaseElement
+
+
+def _wrap_with_nav_link(
+    content: svg.Element,
+    nav_target: str,
+    ctx: RenderContext,
+) -> svg.Element:
+    """
+    Wrap SVG content with navigation anchor link.
+
+    If target is available, creates working link to {target}.html.
+    If target is missing, creates disabled wrapper with visual indication.
+
+    Args:
+        content: SVG element to wrap
+        nav_target: Target display name
+        ctx: Render context with available_displays for validation
+
+    Returns:
+        SVG A element (working link) or G element (disabled link)
+    """
+    if ctx.is_nav_target_available(nav_target):
+        # Working link: target.html (relative, flat output structure)
+        href = f"{nav_target}.html"
+        return svg.A(
+            href=href,
+            class_=["nav-link"],
+            elements=[content],
+        )
+    else:
+        # Missing target: disabled link with visual indication
+        ctx.add_missing_nav_target(nav_target)
+        # Use svg.G with nav-disabled class for styling
+        # Add data-missing-target attribute for tooltip/debugging
+        return svg.G(
+            class_=["nav-link", "nav-disabled"],
+            data={"missing-target": nav_target},
+            elements=[content],
+        )
 
 
 @register_renderer("Group")
@@ -20,12 +62,15 @@ def render_group(group: Group, ctx: RenderContext) -> svg.Element:
     Children are rendered in document order (first = bottom, last = top for z-order).
     Child context carries accumulated offset for proper nesting.
 
+    If the group has a nav_target (from OpenDisplayByName interaction),
+    the result is wrapped in an anchor link.
+
     Args:
         group: Group element to render
         ctx: Render context with coordinate conversion
 
     Returns:
-        SVG G element containing rendered children
+        SVG G element containing rendered children, optionally wrapped in nav link
     """
     # Get position for transform
     x = ctx.to_pixels(group.x)
@@ -41,11 +86,17 @@ def render_group(group: Group, ctx: RenderContext) -> svg.Element:
         if rendered is not None:
             children.append(rendered)
 
-    return svg.G(
+    result = svg.G(
         id=group.name,
         transform=[svg.Translate(x, y)],
         elements=children,
     )
+
+    # Wrap with navigation link if nav_target is set
+    if group.nav_target:
+        result = _wrap_with_nav_link(result, group.nav_target, ctx)
+
+    return result
 
 
 def _render_gem_placeholder(
@@ -118,19 +169,25 @@ def render_gem(gem: Gem, ctx: RenderContext) -> svg.Element:
     - Not found: placeholder with "not found" message
     - Success: rendered content in translated group
 
+    If the gem has a nav_target (from OpenDisplayByName interaction),
+    the result is wrapped in an anchor link.
+
     Args:
         gem: Gem element to render
         ctx: Render context with optional gem_resolver
 
     Returns:
-        SVG element (G group with children or placeholder)
+        SVG element (G group with children or placeholder), optionally wrapped in nav link
     """
     definition = gem.definition or "undefined"
 
     # No resolver available - render placeholder
     if ctx.gem_resolver is None:
         ctx.warnings.append(f"No GemResolver available for Gem: {definition}")
-        return _render_gem_placeholder(gem, ctx, definition, "no resolver")
+        result = _render_gem_placeholder(gem, ctx, definition, "no resolver")
+        if gem.nav_target:
+            result = _wrap_with_nav_link(result, gem.nav_target, ctx)
+        return result
 
     # Get resolution context for cycle/depth tracking
     res_ctx = ctx.get_resolution_context()
@@ -139,7 +196,10 @@ def render_gem(gem: Gem, ctx: RenderContext) -> svg.Element:
     can_resolve, reason = res_ctx.can_resolve(definition)
     if not can_resolve:
         ctx.warnings.append(f"Cannot resolve Gem {definition}: {reason}")
-        return _render_gem_placeholder(gem, ctx, definition, reason)
+        result = _render_gem_placeholder(gem, ctx, definition, reason)
+        if gem.nav_target:
+            result = _wrap_with_nav_link(result, gem.nav_target, ctx)
+        return result
 
     # Push definition to stack and resolve
     child_res_ctx = res_ctx.push(definition)
@@ -147,7 +207,10 @@ def render_gem(gem: Gem, ctx: RenderContext) -> svg.Element:
 
     if resolved is None:
         ctx.warnings.append(f"Gem not found: {definition}")
-        return _render_gem_placeholder(gem, ctx, definition, "not found")
+        result = _render_gem_placeholder(gem, ctx, definition, "not found")
+        if gem.nav_target:
+            result = _wrap_with_nav_link(result, gem.nav_target, ctx)
+        return result
 
     # Create child context with gem's position and propagated resolution context
     child_ctx = ctx.child_context(gem.x, gem.y)
@@ -164,12 +227,18 @@ def render_gem(gem: Gem, ctx: RenderContext) -> svg.Element:
     x = ctx.to_pixels(gem.x)
     y = ctx.to_pixels(gem.y)
 
-    return svg.G(
+    result = svg.G(
         id=gem.name or f"gem-{definition.replace('.', '-')}",
         class_=["gem-instance"],
         transform=[svg.Translate(x, y)],
         elements=children,
     )
+
+    # Wrap with navigation link if nav_target is set
+    if gem.nav_target:
+        result = _wrap_with_nav_link(result, gem.nav_target, ctx)
+
+    return result
 
 
 @register_renderer("Unknown")
