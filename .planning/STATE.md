@@ -62,6 +62,9 @@ Recent decisions affecting current work:
 | DataLink placeholder format | Type-based (0.00, [Data], ---) | Visual indication of expected data format |
 | DataLink visual distinction | Monospace font + HMI green | Distinguishes live data from static text |
 | DataLink CSS class | data-placeholder class on elements | Preserves identity for future OPC binding |
+| Triangle orientation | Upward-pointing from bounding box | Default triangle (top-center, bottom-left, bottom-right) |
+| Line rendering priority | segment_points over x2/y2 | Prefer richer data source when both present |
+| Empty Freeform handling | Return empty Group | Graceful degradation, no error on empty points |
 
 ### Pending Todos
 
@@ -81,7 +84,7 @@ Resume file: None
 
 Phase 2 deliverables in progress:
 - [x] Plan 01: Renderer infrastructure (RenderContext, registry, styles)
-- [x] Plan 02: Primitive renderers (Rectangle, RoundedRectangle)
+- [x] Plan 02: Primitive renderers (Rectangle, RoundedRectangle, Line, Triangle, Freeform)
 - [x] Plan 03: Text and DataLink rendering
 - [ ] Plan 04: Container and Group rendering
 - [ ] Plan 05: HTML output generation and verification checkpoint
