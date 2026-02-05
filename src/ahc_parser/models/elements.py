@@ -128,3 +128,21 @@ class Image(BaseElement):
     """Image element (references external image resource)."""
     element_type: Literal["Image"] = field(default="Image", init=False)
     source_image: Optional[str] = None  # Reference like "GL.Library.S_SimulationIcon"
+
+
+@dataclass
+class Connector(BaseElement):
+    """Connector element for pipe routing with polyline segments."""
+    element_type: Literal["Connector"] = field(default="Connector", init=False)
+    line_color: ColorProperty = None
+    line_thickness: ThicknessProperty = None
+    segment_points: List[Tuple[int, int]] = field(default_factory=list)
+
+
+@dataclass
+class Ellipse(BaseElement):
+    """Ellipse shape element."""
+    element_type: Literal["Ellipse"] = field(default="Ellipse", init=False)
+    fill_color: ColorProperty = None
+    line_color: ColorProperty = None
+    line_thickness: ThicknessProperty = None
