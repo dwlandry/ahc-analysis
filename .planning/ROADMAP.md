@@ -28,10 +28,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. User can see extracted element properties (position, size, colors) match source file values
   3. EMU coordinates convert to pixel positions without visual alignment drift
   4. ARGB hex colors convert correctly to web RGBA format (alpha preserved)
-**Plans**: TBD
+**Plans**: 4 plans in 3 waves
 
 Plans:
-- [ ] 01-01: TBD during planning
+- [ ] 01-01-PLAN.md — Core infrastructure (setup, base models, converters)
+- [ ] 01-02-PLAN.md — Property extraction + primitive element models
+- [ ] 01-03-PLAN.md — Container models + document models
+- [ ] 01-04-PLAN.md — Element handlers + main parser + tests
 
 ### Phase 2: Basic Rendering
 **Goal**: Render primitive elements to professional-looking SVG embedded in HTML5
@@ -85,7 +88,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/? | Not started | - |
+| 1. Foundation | 0/4 | Planned | - |
 | 2. Basic Rendering | 0/? | Not started | - |
 | 3. Component Resolution | 0/? | Not started | - |
 | 4. Integration | 0/? | Not started | - |
