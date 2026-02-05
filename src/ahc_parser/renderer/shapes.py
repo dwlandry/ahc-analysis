@@ -10,7 +10,7 @@ import svg
 
 from .registry import register_renderer
 from .context import RenderContext
-from ..models.elements import Rectangle, RoundedRectangle, Line
+from ..models.elements import Rectangle, RoundedRectangle, Line, Triangle, Freeform
 
 
 def _resolve_stroke_width(
@@ -162,4 +162,97 @@ def render_line(line: Line, ctx: RenderContext) -> svg.Element:
         stroke=stroke,
         stroke_width=stroke_width,
         id=line.name,
+    )
+
+
+@register_renderer("Triangle")
+def render_triangle(tri: Triangle, ctx: RenderContext) -> svg.Element:
+    """
+    Render Triangle element to SVG polygon.
+
+    Default orientation is upward-pointing triangle within bounding box:
+    - top_center: (x + w/2, y)
+    - bottom_left: (x, y + h)
+    - bottom_right: (x + w, y + h)
+
+    Args:
+        tri: Triangle element to render
+        ctx: Render context with coordinate conversion
+
+    Returns:
+        SVG Polygon element with three vertices
+    """
+    x, y = ctx.to_position(tri.x, tri.y)
+    w = ctx.to_pixels(tri.width)
+    h = ctx.to_pixels(tri.height)
+
+    fill = ctx.resolve_color(tri.fill_color, "none")
+    stroke = ctx.resolve_color(tri.line_color, "none")
+    stroke_width = _resolve_stroke_width(tri.line_thickness, ctx)
+
+    # Upward-pointing triangle vertices
+    points = [
+        (x + w / 2, y),      # top center
+        (x, y + h),          # bottom left
+        (x + w, y + h),      # bottom right
+    ]
+
+    return svg.Polygon(
+        points=points,
+        fill=fill,
+        stroke=stroke,
+        stroke_width=stroke_width,
+        id=tri.name,
+    )
+
+
+@register_renderer("Freeform")
+def render_freeform(ff: Freeform, ctx: RenderContext) -> svg.Element:
+    """
+    Render Freeform element to SVG path.
+
+    Segment points are relative to element position. The path is built
+    using MoveTo for the first point and LineTo for subsequent points.
+    If is_closed is True, adds ClosePath at the end.
+
+    Args:
+        ff: Freeform element to render
+        ctx: Render context with coordinate conversion
+
+    Returns:
+        SVG Path element, or empty Group if no segment points
+    """
+    # Handle empty segment points gracefully
+    if not ff.segment_points:
+        return svg.G(id=ff.name)
+
+    fill = ctx.resolve_color(ff.fill_color, "none")
+    stroke = ctx.resolve_color(ff.line_color, ctx.default_stroke)
+    stroke_width = _resolve_stroke_width(ff.line_thickness, ctx)
+
+    # Build path commands from segment points (relative coordinates)
+    path_commands = []
+
+    # First point - MoveTo
+    first_x, first_y = ff.segment_points[0]
+    path_commands.append(svg.MoveTo(ctx.to_pixels(first_x), ctx.to_pixels(first_y)))
+
+    # Subsequent points - LineTo
+    for px, py in ff.segment_points[1:]:
+        path_commands.append(svg.LineTo(ctx.to_pixels(px), ctx.to_pixels(py)))
+
+    # Close path if needed
+    if ff.is_closed:
+        path_commands.append(svg.ClosePath())
+
+    # Element position for transform
+    x, y = ctx.to_position(ff.x, ff.y)
+
+    return svg.Path(
+        d=path_commands,
+        fill=fill,
+        stroke=stroke,
+        stroke_width=stroke_width,
+        transform=[svg.Translate(x, y)],
+        id=ff.name,
     )
