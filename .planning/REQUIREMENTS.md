@@ -106,10 +106,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PARS-01 | Phase 1 | Pending |
-| PARS-02 | Phase 1 | Pending |
-| PARS-03 | Phase 1 | Pending |
-| PARS-04 | Phase 1 | Pending |
+| PARS-01 | Phase 1 | Complete |
+| PARS-02 | Phase 1 | Complete |
+| PARS-03 | Phase 1 | Complete |
+| PARS-04 | Phase 1 | Complete |
 | PARS-05 | Phase 3 | Pending |
 | PARS-06 | Phase 3 | Pending |
 | PARS-07 | Phase 3 | Pending |
@@ -122,12 +122,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | REND-07 | Phase 2 | Pending |
 | REND-08 | Phase 3 | Pending |
 | REND-09 | Phase 3 | Pending |
-| CORD-01 | Phase 1 | Pending |
-| CORD-02 | Phase 1 | Pending |
+| CORD-01 | Phase 1 | Complete |
+| CORD-02 | Phase 1 | Complete |
 | CORD-03 | Phase 2 | Pending |
-| STYL-01 | Phase 1 | Pending |
-| STYL-02 | Phase 1 | Pending |
-| STYL-03 | Phase 1 | Pending |
+| STYL-01 | Phase 1 | Complete |
+| STYL-02 | Phase 1 | Complete |
+| STYL-03 | Phase 1 | Complete |
 | STYL-04 | Phase 3 | Pending |
 | STYL-05 | Phase 4 | Pending |
 | NAVG-01 | Phase 4 | Pending |
