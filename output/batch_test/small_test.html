@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SG_PCSD_Simulation_v01_</title>
+    <style>
+        :root {
+            --bg-color: #1a1a2e;
+            --accent-color: #16213e;
+            --text-color: #eaeaea;
+            --data-color: #00FF00;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+            color: var(--text-color);
+            min-height: 100vh;
+        }
+        .display-container {
+            background-color: var(--accent-color);
+            border-radius: 8px;
+            padding: 16px;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        .display-title {
+            color: var(--text-color);
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        svg {
+            display: block;
+        }
+        .data-placeholder {
+            font-family: 'Consolas', 'Monaco', monospace;
+            fill: var(--data-color);
+        }
+        .unresolved-element rect {
+            fill: rgba(255, 0, 0, 0.1);
+            stroke: #ff0000;
+            stroke-dasharray: 5 5;
+        }
+        .unresolved-element text {
+            fill: #ff0000;
+        }
+        /* Navigation links */
+        .nav-link {
+            cursor: pointer;
+        }
+        .nav-link:hover {
+            opacity: 0.85;
+        }
+        a.nav-link {
+            text-decoration: none;
+        }
+        /* Disabled navigation (missing target) */
+        .nav-disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        .nav-disabled:hover {
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="display-container">
+        <div class="display-title">SG_PCSD_Simulation_v01_</div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13.44 13.44" width="13.44" height="13.44"><g id="bmpSimulation" class="unresolved-element"><rect stroke="#ff0000" stroke-dasharray="5 5" stroke-width="1" x="0.0" y="0.0" width="13.44" height="13.44" fill="rgba(255, 0, 0, 0.1)"/><text dominant-baseline="middle" text-anchor="middle" font-size="10" fill="#ff0000" x="6.72" y="6.72">[Image]</text></g></svg>
+    </div>
+</body>
+</html>

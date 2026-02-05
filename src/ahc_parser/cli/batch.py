@@ -24,6 +24,37 @@ from ..resolver import (
 from jinja2 import Template
 
 
+# AHC file type suffixes that should be stripped from display names
+_AHC_TYPE_SUFFIXES = {'.di', '.gc', '.sv', '.lot', '.cd'}
+
+
+def _get_display_name(file_path: Path) -> str:
+    """
+    Extract display name from AHC file path.
+
+    AHC files have type suffixes before .ahc extension:
+    - .di.ahc = Display
+    - .gc.ahc = Gem Composition
+    - .sv.ahc = Standard Value
+    - .lot.ahc = Layout Template
+    - .cd.ahc = Class Display
+
+    The display name is the stem without the type suffix.
+    E.g., BLEND03_CONTROL.di.ahc -> BLEND03_CONTROL
+
+    Args:
+        file_path: Path to AHC file
+
+    Returns:
+        Display name without type suffix
+    """
+    stem = file_path.stem  # e.g., "BLEND03_CONTROL.di"
+    for suffix in _AHC_TYPE_SUFFIXES:
+        if stem.lower().endswith(suffix):
+            return stem[:-len(suffix)]
+    return stem  # No recognized suffix, return as-is
+
+
 @dataclass
 class BatchResult:
     """Result of batch processing."""
@@ -62,8 +93,8 @@ def process_batch(
     # Ensure output directory exists
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    # Collect all display names for navigation target validation
-    available_displays = {f.stem for f in files}
+    # Collect display names (without type suffixes) for navigation target validation
+    available_displays = {_get_display_name(f) for f in files}
 
     if database:
         # Batch with shared database session
@@ -120,7 +151,8 @@ def _process_with_database(
         with file_iter if show_progress else _null_context():
             for file_path in (file_iter if show_progress else files):
                 try:
-                    output_path = output_dir / f"{file_path.stem}.html"
+                    display_name = _get_display_name(file_path)
+                    output_path = output_dir / f"{display_name}.html"
                     warnings = _convert_with_resolution(
                         file_path, output_path,
                         gem_resolver, style_resolver,
@@ -168,7 +200,8 @@ def _process_without_database(
     with file_iter if show_progress else _null_context():
         for file_path in (file_iter if show_progress else files):
             try:
-                output_path = output_dir / f"{file_path.stem}.html"
+                display_name = _get_display_name(file_path)
+                output_path = output_dir / f"{display_name}.html"
                 warnings = _convert_basic(file_path, output_path, available_displays)
                 succeeded.append(file_path)
                 total_warnings += len(warnings)
