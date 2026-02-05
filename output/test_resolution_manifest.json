@@ -1,0 +1,730 @@
+{
+  "display": "BLEND03 OVERVIEW",
+  "resolved": {
+    "gems": [],
+    "styles": [
+      "GL.Library.S_InfoTextColor",
+      "GL.Motiva.S_MotivaTextColor",
+      "GL.Library.S_DispBackColor"
+    ]
+  },
+  "unresolved": {
+    "gems": [],
+    "styles": [
+      {
+        "ref": "GL.Library.S_InfoTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Library.S_DispBackColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Library.S_DispBackColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Library.S_DispBackColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Library.S_DispBackColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Library.S_InfoTextColor",
+        "reason": "not found in database"
+      },
+      {
+        "ref": "GL.Motiva.S_MotivaTextColor",
+        "reason": "not found in database"
+      }
+    ]
+  },
+  "warnings": [
+    "Unresolved color reference: GL.Library.S_InfoTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Unresolved color reference: GL.Library.S_DispBackColor",
+    "Unresolved color reference: GL.Library.S_DispBackColor",
+    "Gem not found: Blending.Blend_DataEntry",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Unresolved color reference: GL.Library.S_DispBackColor",
+    "Unresolved color reference: GL.Library.S_DispBackColor",
+    "Gem not found: Blending.Blend_Fail_Monitor",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Unresolved color reference: GL.Library.S_InfoTextColor",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Gem not found: Blending.Blend_DataEntry_nopopup",
+    "Unresolved color reference: GL.Motiva.S_MotivaTextColor",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry -> Blending.Blend_DataEntry",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_Fail_Monitor -> Blending.Blend_Fail_Monitor",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup",
+    "Circular reference: Blending.Blend_DataEntry_nopopup -> Blending.Blend_DataEntry_nopopup"
+  ]
+}
