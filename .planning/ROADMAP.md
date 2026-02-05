@@ -41,6 +41,12 @@ Plans:
 
 **Goal:** Resolve Gem definitions and StandardValue styles from loose .ahc files in Jefferson export
 
+**Plans:** 2 plans
+
+Plans:
+- [ ] 06-01-PLAN.md — DirectoryResolver for Gems and Styles (index building, resolution classes)
+- [ ] 06-02-PLAN.md — Display BackgroundColor and HTML integration
+
 **Requirements:**
 - RESV-01: Directory-based resolver for Gem definitions
 - RESV-02: Directory-based resolver for StandardValue styles
@@ -105,11 +111,12 @@ Phase 5 (Elements) → Phase 6 (Resolution) → Phase 7 (Verification)
 | Phase | Estimated Plans | Focus |
 |-------|-----------------|-------|
 | 5 | 2 | New element renderers |
-| 6 | 2-3 | Directory resolver |
+| 6 | 2 | Directory resolver |
 | 7 | 1-2 | Verification |
 
-**Total:** 5-7 plans for v1.1
+**Total:** 5-6 plans for v1.1
 
 ---
 *Roadmap created: 2026-02-05*
 *Phase 5 planned: 2026-02-05*
+*Phase 6 planned: 2026-02-05*
