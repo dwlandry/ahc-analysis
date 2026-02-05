@@ -76,6 +76,11 @@ Plans:
 
 **Goal:** Verify Manifold_1000 renders correctly, fix remaining issues
 
+**Plans:** 1 plan
+
+Plans:
+- [ ] 07-01-PLAN.md — Verification test suite and visual sign-off
+
 **Requirements:**
 - VERF-01: Visual match to Manifold_1000.png
 - VERF-02: No unknown element placeholders
@@ -92,10 +97,10 @@ Plans:
 7. Control panels visible on right
 
 **Approach:**
-- Re-render Manifold_1000.html with new resolvers
-- Screenshot comparison with PNG
-- Fix any remaining rendering gaps
-- Document any intentional differences
+- Create automated verification tests (VERF-02, VERF-03, VERF-04)
+- Render Manifold_1000.html to output/verification/
+- Human visual verification checkpoint (VERF-01)
+- Document intentional differences from DeltaV rendering
 
 ---
 
@@ -114,11 +119,12 @@ Phase 5 (Elements) → Phase 6 (Resolution) → Phase 7 (Verification)
 |-------|-----------------|-------|
 | 5 | 2 | New element renderers |
 | 6 | 2 | Directory resolver |
-| 7 | 1-2 | Verification |
+| 7 | 1 | Verification |
 
-**Total:** 5-6 plans for v1.1
+**Total:** 5 plans for v1.1
 
 ---
 *Roadmap created: 2026-02-05*
 *Phase 5 planned: 2026-02-05*
 *Phase 6 planned: 2026-02-05*
+*Phase 7 planned: 2026-02-05*
