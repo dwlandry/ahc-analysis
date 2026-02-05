@@ -10,8 +10,10 @@ from .styles import (
     DEFAULT_FONT_FAMILY,
     DEFAULT_FONT_SIZE,
     DEFAULT_TEXT_COLOR,
+    DEFAULT_MONO_FONT,
+    DEFAULT_DATA_COLOR,
 )
-from ..models.elements import Text
+from ..models.elements import Text, DataLink
 
 
 # Map AHC horizontal alignment to SVG text-anchor
@@ -77,4 +79,83 @@ def render_text(text: Text, ctx: RenderContext) -> Optional[svg.Element]:
         text_anchor=text_anchor,
         dominant_baseline="middle",
         id=text.name,
+    )
+
+
+def get_placeholder(dl: DataLink) -> str:
+    """
+    Generate placeholder text for DataLink based on type.
+
+    Research recommendation (DATA-02):
+    - ScaledNumeric: "0.00" based on decimal_places
+    - String: "[Data]" in brackets
+    - Other: "---" fallback
+
+    Args:
+        dl: DataLink element
+
+    Returns:
+        Placeholder string
+    """
+    if dl.data_link_type == "ScaledNumeric":
+        if dl.decimal_places > 0:
+            return "0." + "0" * dl.decimal_places
+        return "0"
+    if dl.data_link_type == "String":
+        return "[Data]"
+    return "---"
+
+
+@register_renderer("DataLink")
+def render_datalink(dl: DataLink, ctx: RenderContext) -> Optional[svg.Element]:
+    """
+    Render DataLink element to SVG with placeholder value.
+
+    DataLinks display live data values. For Phase 2, we render placeholder
+    values that are visually distinct (monospace font, HMI green color).
+    The class_ attribute preserves identity for future OPC binding (DATA-03).
+
+    Args:
+        dl: DataLink element to render
+        ctx: Render context
+
+    Returns:
+        SVG Text element with placeholder
+    """
+    # Get base position with offset
+    x, y = ctx.to_position(dl.x, dl.y)
+
+    # Get element dimensions
+    w = ctx.to_pixels(dl.width) if dl.width else 100
+    h = ctx.to_pixels(dl.height) if dl.height else 20
+
+    # Get placeholder text based on data type
+    placeholder = get_placeholder(dl)
+
+    # Resolve color with HMI green default
+    color = ctx.resolve_color(dl.foreground, DEFAULT_DATA_COLOR)
+
+    # Map horizontal alignment to SVG text-anchor
+    text_anchor = ANCHOR_MAP.get(dl.horizontal_alignment, "start")
+
+    # Adjust X position based on text-anchor
+    if text_anchor == "middle":
+        x += w / 2
+    elif text_anchor == "end":
+        x += w
+
+    # Vertical centering (use element height center)
+    y += h / 2
+
+    return svg.Text(
+        x=x,
+        y=y,
+        text=placeholder,
+        fill=color,
+        font_family=DEFAULT_MONO_FONT,
+        font_size=DEFAULT_FONT_SIZE,
+        text_anchor=text_anchor,
+        dominant_baseline="middle",
+        class_=["data-placeholder"],
+        id=dl.name,
     )
