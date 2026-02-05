@@ -1,6 +1,7 @@
 """Base element classes for AHC data model."""
 
 from dataclasses import dataclass
+from typing import Optional
 
 
 @dataclass
@@ -21,3 +22,4 @@ class BaseElement:
     y: int = 0         # EMU
     width: int = 0     # EMU
     height: int = 0    # EMU
+    nav_target: Optional[str] = None  # Target display name from OpenDisplayByName interaction
