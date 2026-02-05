@@ -588,5 +588,66 @@ class TestEmbeddedGemAndButtonRenderers:
         assert len(result.elements) == 1
 
 
+class TestDirectoryBasedRendering:
+    """Tests for render_display_with_directory function."""
+
+    def test_render_display_with_directory_resolves_background(self, tmp_path):
+        """render_display_with_directory resolves background color from directory."""
+        from src.ahc_parser.renderer.html import render_display_with_directory
+
+        # Create mock StandardValue file
+        sv_content = '''<?xml version='1.0' encoding='UTF-8'?>
+        <StandardValue Name="S_DispBackColor" StandardValueType="Color">
+          <Value>
+            <Value>
+              <SolidColorBrush>
+                <Color>#FFE0E2EB</Color>
+              </SolidColorBrush>
+            </Value>
+          </Value>
+        </StandardValue>'''
+        sv_file = tmp_path / "Library_S_DispBackColor.sv.ahc"
+        sv_file.write_text(sv_content, encoding="utf-8")
+
+        # Create display with background color reference
+        display = Display(
+            name="TestDisplay",
+            x=0, y=0, width=1000000, height=1000000,
+            contained_elements=[],
+            background_color="GL.Library.S_DispBackColor"
+        )
+
+        # Render
+        output_path = tmp_path / "output.html"
+        manifest = render_display_with_directory(display, output_path, tmp_path)
+
+        # Verify HTML contains resolved color
+        html_content = output_path.read_text(encoding="utf-8")
+        # #FFE0E2EB -> rgba(224, 226, 235, 1) or similar
+        assert "224" in html_content or "E0E2EB" in html_content.upper(), \
+            "Background color should be resolved to light blue-gray"
+
+    def test_render_display_with_directory_fallback_to_default(self, tmp_path):
+        """render_display_with_directory uses default when reference not found."""
+        from src.ahc_parser.renderer.html import render_display_with_directory
+        from src.ahc_parser.renderer.styles import DEFAULT_BG_COLOR
+
+        # Create display with non-existent background color reference
+        display = Display(
+            name="TestDisplay",
+            x=0, y=0, width=1000000, height=1000000,
+            contained_elements=[],
+            background_color="GL.Library.S_NonExistent"
+        )
+
+        # Render
+        output_path = tmp_path / "output.html"
+        manifest = render_display_with_directory(display, output_path, tmp_path)
+
+        # Verify HTML uses default background color
+        html_content = output_path.read_text(encoding="utf-8")
+        assert DEFAULT_BG_COLOR in html_content
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

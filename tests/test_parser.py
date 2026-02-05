@@ -362,5 +362,45 @@ class TestEmbeddedGemAndButton:
         assert btn.label == "OK"
 
 
+class TestDisplayBackgroundColor:
+    """Tests for Display background_color parsing."""
+
+    def test_display_parses_background_color(self):
+        """Display parses BackgroundColor reference."""
+        xml = '''<?xml version='1.0' encoding='UTF-8'?>
+        <Display Name="TestDisplay" SchemaVersion="14.3.1.11108">
+          <ContainedElements/>
+          <BackgroundColor>
+            <Reference>GL.Library.S_DispBackColor</Reference>
+          </BackgroundColor>
+        </Display>'''
+        result = parse_ahc_string(xml)
+        display = result.document
+        assert display.background_color == "GL.Library.S_DispBackColor"
+
+    def test_display_background_color_none_when_missing(self):
+        """Display background_color is None when not specified."""
+        xml = '''<?xml version='1.0' encoding='UTF-8'?>
+        <Display Name="TestDisplay" SchemaVersion="14.3.1.11108">
+          <ContainedElements/>
+        </Display>'''
+        result = parse_ahc_string(xml)
+        display = result.document
+        assert display.background_color is None
+
+    def test_display_background_color_direct_value(self):
+        """Display parses direct BackgroundColor value."""
+        xml = '''<?xml version='1.0' encoding='UTF-8'?>
+        <Display Name="TestDisplay" SchemaVersion="14.3.1.11108">
+          <ContainedElements/>
+          <BackgroundColor>
+            <Value>#FF001122</Value>
+          </BackgroundColor>
+        </Display>'''
+        result = parse_ahc_string(xml)
+        display = result.document
+        assert display.background_color == "#FF001122"
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
