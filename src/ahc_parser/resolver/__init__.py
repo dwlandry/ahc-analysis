@@ -39,6 +39,7 @@ Usage:
 from .cache import SessionCache
 from .database import DatabaseSession
 from .gem_resolver import GemResolver, ResolvedGem
+from .manifest import DependencyManifest
 from .resolution_context import ResolutionContext
 from .style_resolver import StyleResolver
 
@@ -49,4 +50,5 @@ __all__ = [
     "ResolutionContext",
     "GemResolver",
     "ResolvedGem",
+    "DependencyManifest",
 ]
