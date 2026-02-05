@@ -85,10 +85,14 @@ Plans:
   3. Missing navigation targets handled gracefully (link to placeholder or disabled)
   4. Output has consistent industrial theme suitable for executive presentations
   5. CLI provides clear file/directory input options and useful error messages
-**Plans**: TBD
+**Plans**: 5 plans in 3 waves
 
 Plans:
-- [ ] 04-01: TBD during planning
+- [ ] 04-01-PLAN.md — Navigation parsing (OpenDisplayByName, nav_target extraction)
+- [ ] 04-02-PLAN.md — Navigation rendering (anchor links, disabled styling)
+- [ ] 04-03-PLAN.md — CLI infrastructure (Click, entry point, options)
+- [ ] 04-04-PLAN.md — Batch processing (progress bar, shared session)
+- [ ] 04-05-PLAN.md — Integration tests and visual verification checkpoint
 
 ## Progress
 
@@ -100,7 +104,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. Foundation | 4/4 | Complete | 2026-02-05 |
 | 2. Basic Rendering | 5/5 | Complete | 2026-02-05 |
 | 3. Component Resolution | 6/6 | Complete | 2026-02-05 |
-| 4. Integration | 0/? | Not started | - |
+| 4. Integration | 0/5 | Planned | - |
 
 ---
 *Roadmap created: 2026-02-04*
