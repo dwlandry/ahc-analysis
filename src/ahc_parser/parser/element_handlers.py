@@ -20,6 +20,7 @@ from .property_parser import (
     get_property_value, get_int_property, get_bool_property,
     get_str_property, get_color_property, get_segment_points
 )
+from ..cli.navigation import extract_nav_target
 
 
 # Type for handler functions
@@ -234,7 +235,7 @@ def _parse_group(elem: etree._Element, warnings: List[ParseWarning]) -> Group:
             parsed = parse_element(child, warnings)
             children.append(parsed)
 
-    return Group(
+    group = Group(
         name=elem.get("Name", "Unnamed_Group"),
         x=get_int_property(elem, "X"),
         y=get_int_property(elem, "Y"),
@@ -243,6 +244,8 @@ def _parse_group(elem: etree._Element, warnings: List[ParseWarning]) -> Group:
         children=children,
         has_visibility_animation=elem.find("Visibility/Animation") is not None
     )
+    group.nav_target = extract_nav_target(elem)
+    return group
 
 
 @register_handler("Gem")
@@ -267,7 +270,7 @@ def _parse_gem(elem: etree._Element, warnings: List[ParseWarning]) -> Gem:
             parsed = parse_element(child, warnings)
             children.append(parsed)
 
-    return Gem(
+    gem = Gem(
         name=elem.get("Name", "Unnamed_Gem"),
         x=get_int_property(elem, "X"),
         y=get_int_property(elem, "Y"),
@@ -277,3 +280,5 @@ def _parse_gem(elem: etree._Element, warnings: List[ParseWarning]) -> Gem:
         custom_properties=custom_props,
         children=children
     )
+    gem.nav_target = extract_nav_target(elem)
+    return gem
