@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 ## Current Position
 
 Phase: 5 — New Element Types
-Plan: 01 of 2 complete
-Status: In progress
-Last activity: 2026-02-05 — Completed 05-01-PLAN.md (Connector and Ellipse)
+Plan: 02 of 2 complete
+Status: Phase complete
+Last activity: 2026-02-05 — Completed 05-02-PLAN.md (EmbeddedGem and Button)
 
-Progress: [##                  ] 10% — v1.1 phase 5 started
+Progress: [####                ] 20% — v1.1 phase 5 complete
 
 ## Performance Metrics
 
@@ -24,8 +24,9 @@ Progress: [##                  ] 10% — v1.1 phase 5 started
 - Total execution time: ~101 minutes
 
 **v1.1 Progress:**
-- Plans completed: 1
+- Plans completed: 2
 - Phase 5 plan 01: 7 min
+- Phase 5 plan 02: 10 min
 
 **By Phase:**
 
@@ -35,7 +36,7 @@ Progress: [##                  ] 10% — v1.1 phase 5 started
 | 2. Basic Rendering | 5/5 | 19.7 min | 3.9 min |
 | 3. Component Resolution | 6/6 | ~32 min | ~5 min |
 | 4. Integration | 5/5 | ~35 min | ~7 min |
-| 5. New Element Types | 1/2 | 7 min | 7 min |
+| 5. New Element Types | 2/2 | 17 min | 8.5 min |
 
 ## Accumulated Context
 
@@ -46,6 +47,9 @@ Key decisions logged in PROJECT.md Key Decisions table.
 **Phase 5 Decisions:**
 - Connector uses same polyline pattern as Line with segment_points
 - Ellipse converts AHC corner+dimensions to SVG center+radii format
+- EmbeddedGem uses Group-like container pattern with inline children
+- Button uses default dimensions (80x24) when GL.* references cause zero width/height
+- Button renders with slight corner rounding (rx=3 ry=3) for UI appearance
 
 ### Pending Todos
 
@@ -58,8 +62,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-05
-Stopped at: Completed 05-01-PLAN.md
-Resume file: .planning/phases/05-new-element-types/05-02-PLAN.md
+Stopped at: Completed 05-02-PLAN.md (Phase 5 complete)
+Resume file: None
 
 ## v1.0 Milestone Summary
 
@@ -91,9 +95,9 @@ Resume file: .planning/phases/05-new-element-types/05-02-PLAN.md
 
 **Key gaps identified:**
 - ~~Connector: 245 elements (pipe routing)~~ DONE (05-01)
-- EmbeddedGem: 65 elements (inline components)
+- ~~EmbeddedGem: 65 elements (inline components)~~ DONE (05-02)
 - ~~Ellipse: 2 elements~~ DONE (05-01)
-- Button: 2 elements
+- ~~Button: 2 elements~~ DONE (05-02)
 - Gem resolution from loose .ahc files
 - Display background color (light blue, not dark)
 - GL.Library.* style references
@@ -105,7 +109,7 @@ Resume file: .planning/phases/05-new-element-types/05-02-PLAN.md
 
 ## Next Steps
 
-Run 05-02-PLAN.md to add EmbeddedGem and Button elements
+Phase 5 complete. Run `/gsd:plan-phase 6` to plan display settings phase.
 
 ---
-*Updated: 2026-02-05 after completing 05-01-PLAN.md*
+*Updated: 2026-02-05 after completing 05-02-PLAN.md*
