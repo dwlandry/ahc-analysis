@@ -190,3 +190,153 @@ class DirectoryResolver:
         """Number of style files indexed."""
         self._build_index()
         return len(self._style_paths)
+
+
+class DirectoryGemResolver:
+    """
+    Resolver for Gem definitions from directory-based .gc.ahc files.
+
+    Same interface as GemResolver but uses filesystem instead of database.
+    Includes cycle detection via ResolutionContext and session caching.
+
+    Example:
+        dir_resolver = DirectoryResolver(Path('samples/Jefferson-FullExport'))
+        cache = SessionCache()
+        gem_resolver = DirectoryGemResolver(dir_resolver, cache)
+
+        ctx = ResolutionContext()
+        result = gem_resolver.resolve("Jefferson_Library.Valve_NoControl_", ctx)
+        if result:
+            for elem in result.elements:
+                print(elem.name)
+    """
+
+    def __init__(self, dir_resolver: DirectoryResolver, cache: SessionCache):
+        """
+        Initialize DirectoryGemResolver.
+
+        Args:
+            dir_resolver: DirectoryResolver for path lookups
+            cache: Session cache for storing resolved gems
+        """
+        self._dir = dir_resolver
+        self._cache = cache
+
+    def resolve(
+        self,
+        definition: str,
+        res_ctx: ResolutionContext
+    ) -> Optional[ResolvedGem]:
+        """
+        Resolve a Gem definition to its elements.
+
+        Args:
+            definition: Gem definition string (e.g., "Jefferson_Library.Valve_NoControl_")
+            res_ctx: Resolution context for cycle/depth tracking
+
+        Returns:
+            ResolvedGem with elements list, or None if:
+            - Circular reference detected
+            - Depth limit exceeded
+            - Gem not found in directory
+            - Parse error occurred
+        """
+        # Check for cycles and depth
+        can_resolve, error_msg = res_ctx.can_resolve(definition)
+        if not can_resolve:
+            res_ctx.warnings.append(error_msg)
+            logger.warning(f"DirectoryGemResolver: {error_msg}")
+            return None
+
+        # Check if we have cached XML
+        cached_xml = self._cache.get_gem(definition)
+        if cached_xml is not None:
+            return self._parse_gemclass(cached_xml, definition, res_ctx.push(definition))
+
+        # Look up file path
+        path = self._dir.get_gem_path(definition)
+        if path is None:
+            logger.debug(f"DirectoryGemResolver: Gem not found: {definition}")
+            return None
+
+        # Read file content
+        try:
+            xml_content = path.read_text(encoding="utf-8")
+        except IOError as e:
+            logger.warning(f"DirectoryGemResolver: Failed to read {path}: {e}")
+            return None
+
+        # Cache the XML
+        self._cache.set_gem(definition, xml_content)
+
+        # Parse and return
+        return self._parse_gemclass(xml_content, definition, res_ctx.push(definition))
+
+    def _parse_gemclass(
+        self,
+        xml_content: str,
+        definition: str,
+        res_ctx: ResolutionContext
+    ) -> Optional[ResolvedGem]:
+        """
+        Parse GemClass XML and extract elements.
+
+        Args:
+            xml_content: XML string from .gc.ahc file
+            definition: Original definition for result
+            res_ctx: Resolution context (with definition pushed)
+
+        Returns:
+            ResolvedGem with parsed elements, or None on error
+        """
+        try:
+            parser = etree.XMLParser(huge_tree=True)
+            root = etree.fromstring(xml_content.encode('utf-8'), parser)
+
+            # Extract dimensions
+            width = 0
+            height = 0
+
+            width_elem = root.find("Width/Value")
+            if width_elem is not None and width_elem.text:
+                try:
+                    width = int(width_elem.text)
+                except ValueError:
+                    pass
+
+            height_elem = root.find("Height/Value")
+            if height_elem is not None and height_elem.text:
+                try:
+                    height = int(height_elem.text)
+                except ValueError:
+                    pass
+
+            # Parse contained elements
+            elements: List[BaseElement] = []
+            warnings: List[ParseWarning] = []
+
+            contained = root.find("ContainedElements")
+            if contained is not None:
+                for child in contained:
+                    parsed = parse_element(child, warnings)
+                    elements.append(parsed)
+
+            # Add any parse warnings to context
+            for warning in warnings:
+                res_ctx.warnings.append(f"[{definition}] {warning.message}")
+
+            return ResolvedGem(
+                definition=definition,
+                elements=elements,
+                width=width,
+                height=height
+            )
+
+        except etree.XMLSyntaxError as e:
+            logger.warning(f"DirectoryGemResolver: XML parse error for {definition}: {e}")
+            res_ctx.warnings.append(f"XML parse error for {definition}: {e}")
+            return None
+        except Exception as e:
+            logger.warning(f"DirectoryGemResolver: Unexpected error parsing {definition}: {e}")
+            res_ctx.warnings.append(f"Unexpected error parsing {definition}: {e}")
+            return None
