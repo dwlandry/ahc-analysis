@@ -76,10 +76,11 @@ Plans:
 
 **Goal:** Verify Manifold_1000 renders correctly, fix remaining issues
 
-**Plans:** 1 plan
+**Plans:** 2 plans
 
 Plans:
-- [ ] 07-01-PLAN.md — Verification test suite and visual sign-off
+- [x] 07-01-PLAN.md — Verification test suite and visual sign-off (FAILED — created infrastructure, identified gaps)
+- [ ] 07-02-PLAN.md — Gap closure: fix double-push bug, strengthen tests, re-verify
 
 **Requirements:**
 - VERF-01: Visual match to Manifold_1000.png
@@ -119,9 +120,9 @@ Phase 5 (Elements) → Phase 6 (Resolution) → Phase 7 (Verification)
 |-------|-----------------|-------|
 | 5 | 2 | New element renderers |
 | 6 | 2 | Directory resolver |
-| 7 | 1 | Verification |
+| 7 | 2 | Verification + gap closure |
 
-**Total:** 5 plans for v1.1
+**Total:** 6 plans for v1.1
 
 ---
 *Roadmap created: 2026-02-05*
