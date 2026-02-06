@@ -73,6 +73,9 @@ def ahc2html(
         click.echo("Error: No AHC files found in specified inputs.", err=True)
         sys.exit(1)
 
+    # Detect directory inputs for directory-based resolution
+    source_dirs = [Path(p) for p in inputs if Path(p).is_dir()]
+
     # Determine output handling
     if len(files) > 1 and not output:
         click.echo("Error: --output directory required for multiple files.", err=True)
@@ -101,6 +104,7 @@ def ahc2html(
             database,
             verbose,
             quiet,
+            source_dirs=source_dirs if not database else None,
         )
         succeeded = len(result.succeeded)
         failed = len(result.failed)
@@ -136,7 +140,20 @@ def ahc2html(
 
 
 def _collect_ahc_files(inputs: Tuple[str, ...]) -> list[Path]:
-    """Collect all AHC files from input paths."""
+    """Collect renderable AHC files from input paths.
+
+    Only collects file types that contain visual elements:
+    .di.ahc (Display), .cd.ahc (ContextualDisplay),
+    .gc.ahc (GemClass), .lot.ahc (LayoutTemplate).
+    Excludes .sv.ahc (StandardValue) which are style definitions.
+    """
+    # File type suffixes that can be rendered (have contained_elements)
+    renderable_suffixes = {'.di.ahc', '.cd.ahc', '.gc.ahc', '.lot.ahc'}
+
+    def _is_renderable(p: Path) -> bool:
+        name_lower = p.name.lower()
+        return any(name_lower.endswith(s) for s in renderable_suffixes)
+
     files = []
     for input_path in inputs:
         path = Path(input_path)
@@ -144,8 +161,7 @@ def _collect_ahc_files(inputs: Tuple[str, ...]) -> list[Path]:
             if path.suffix.lower() == '.ahc':
                 files.append(path)
         elif path.is_dir():
-            # Recursive glob for .ahc files
-            files.extend(path.glob('**/*.ahc'))
+            files.extend(f for f in path.glob('**/*.ahc') if _is_renderable(f))
     return sorted(files)
 
 
