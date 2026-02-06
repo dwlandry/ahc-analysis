@@ -239,7 +239,7 @@ def render_gem(gem: Gem, ctx: RenderContext) -> svg.Element:
 
     # Push definition to stack and resolve
     child_res_ctx = res_ctx.push(definition)
-    resolved = ctx.gem_resolver.resolve(definition, child_res_ctx)
+    resolved = ctx.gem_resolver.resolve(definition, res_ctx)
 
     if resolved is None:
         ctx.warnings.append(f"Gem not found: {definition}")

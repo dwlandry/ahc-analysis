@@ -156,14 +156,56 @@ class TestManifoldVerification:
         assert text_count >= 50, \
             f"Expected at least 50 text elements, found {text_count}"
 
+    def test_no_gem_placeholders(self, manifold_html):
+        """
+        Verify zero gem placeholder text in rendered output.
+
+        All 236 gems in Manifold_1000 should resolve to actual SVG graphics,
+        not "[Gem: ... - not found]" placeholder text. This catches the
+        double-push bug where false circular-reference detection caused
+        every gem to fail resolution.
+        """
+        html, manifest = manifold_html
+
+        # Catch ALL "[Gem: X - not found]" placeholders
+        assert "- not found]" not in html, \
+            "Found '[Gem: ... - not found]' placeholder text - gems not resolving"
+
+        # No gem placeholder brackets should appear at all
+        gem_placeholder_count = html.count("[Gem:")
+        assert gem_placeholder_count == 0, \
+            f"Found {gem_placeholder_count} '[Gem:' placeholder(s) in output"
+
+        # Verify gem-instance class appears (positive check that gems rendered)
+        gem_instance_count = html.count("gem-instance")
+        assert gem_instance_count > 200, \
+            f"Expected 200+ gem-instance elements, found {gem_instance_count}"
+
+    def test_no_dark_background(self, manifold_html):
+        """
+        Verify the display background is light blue-gray, not dark theme.
+
+        The dark theme default (#1a1a2e) must NOT appear. The CSS variable
+        --bg-color must be set to rgba(224, 226, 235, ...) which is the
+        resolved value of GL.Library.S_DispBackColor.
+        """
+        html, manifest = manifold_html
+
+        # Dark theme default must NOT appear
+        assert "#1a1a2e" not in html, \
+            "Found dark theme default #1a1a2e - background color not resolved"
+
+        # Verify the CSS variable is set to the correct light blue-gray
+        assert "rgba(224, 226, 235" in html, \
+            "Expected --bg-color: rgba(224, 226, 235, ...) not found in HTML"
+
     def test_no_unresolved_dependencies(self, manifold_html):
         """
-        Verify style resolution succeeded and no critical unresolved styles.
+        Verify style and gem resolution succeeded with no critical unresolved items.
 
         Checks the dependency manifest to ensure GL.* style references
-        for colors were successfully resolved from the directory.
-        Note: Gem resolution tracking in manifest may be incomplete for
-        EmbeddedGem elements that have inline children.
+        for colors were successfully resolved from the directory, and
+        that no gems remain unresolved.
         """
         html, manifest = manifold_html
 
@@ -171,6 +213,11 @@ class TestManifoldVerification:
         unresolved_styles = manifest.unresolved["styles"]
         assert len(unresolved_styles) == 0, \
             f"Found unresolved styles: {[s.get('ref') for s in unresolved_styles]}"
+
+        # Check for unresolved gems
+        unresolved_gems = manifest.unresolved["gems"]
+        assert len(unresolved_gems) == 0, \
+            f"Found unresolved gems: {unresolved_gems}"
 
         # Check resolved styles include key references
         resolved_styles = manifest.resolved["styles"]

@@ -1,0 +1,61 @@
+{
+  "display": "1000",
+  "resolved": {
+    "gems": [
+      "Library.Window_Title",
+      "Jefferson_Library.Flange_",
+      "Jefferson_Library.Valve_NoControl_",
+      "Jefferson_Library.Navigation_Arrow",
+      "Jefferson_Library.FQI_Object_",
+      "Jefferson_Library.SCI_SuperButton_NoFB_"
+    ],
+    "styles": [
+      "GL.Library.S_PipeColor",
+      "GL.Library.S_VesselColor",
+      "GL.Library.S_EquipmentLineColor",
+      "GL.Library.S_TagSelectedColor",
+      "GL.Library.S_InfoTextColor",
+      "GL.Library.S_ButtonColor",
+      "GL.Library.S_PVBackColor",
+      "GL.Library.S_PVForeColor",
+      "GL.Library.S_InfoLightColor",
+      "GL.Library.S_DispBackColor"
+    ]
+  },
+  "unresolved": {
+    "gems": [],
+    "styles": []
+  },
+  "missing_displays": [],
+  "warnings": [
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image",
+    "Unknown element type: Image"
+  ]
+}
